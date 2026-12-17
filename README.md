@@ -42,3 +42,29 @@ npm install
 npm run dev      
 npm test         
 ```
+
+## API Endpoints
+| Method | Path | Description |
+|---|---|---|
+| GET | `/api/health` | Health check → `{ "status": "ok" }` |
+
+All errors use one shape:
+```json
+{ "error": { "message": "Validation failed", "details": [{ "field": "amount", "message": "..." }] } }
+```
+
+## Testing
+```bash
+cd server && npm test
+```
+| File | Type | What it proves |
+|---|---|---|
+| `tests/app.test.js` | Integration | Health check, 404 shape, malformed JSON → 400, security headers set |
+| `tests/errorHandler.test.js` | Unit | AppError status passthrough, Zod → field-level 400, unknown errors hidden behind 500 |
+
+## Design Decisions
+- **Layered architecture** (routes → controllers → services): business logic has no HTTP code, so it is unit-testable in isolation.
+- **Centralised error handling:** `AppError` marks safe, client-facing errors; anything else is treated as a bug, logged server-side, and returned as a generic 500 so internals never leak.
+- **Express 5:** rejected promises in async handlers are forwarded to the error middleware automatically — no try/catch boilerplate per route.
+- **`app.js` / `server.js` split:** tests import the app without binding a port.
+- **Security middleware:** Helmet headers, CORS restricted to the client origin, 100 KB JSON body limit, rate limiting on `/api`.
