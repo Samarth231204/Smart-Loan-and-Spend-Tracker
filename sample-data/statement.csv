@@ -1,0 +1,16 @@
+date,description,amount
+2026-01-01,Rent for January,-18000
+02/01/2026,Swiggy order,-450.50
+2026-01-03,Home loan EMI,-12500
+2026-01-05,Amazon purchase,-2399
+2026-01-07,Uber trip,-320
+2026-01-10,Salary credit,"75,000"
+2026-01-12,Zomato dinner,-860
+2026-01-15,IndiGo flight,-6400
+2026-01-18,Flipkart order,-1599
+2026-01-20,Electricity bill,-1450
+2026-02-30,Invalid date row,-100
+2026-01-22,Bad amount row,abc
+2026-01-25,,-500
+2026-01-28,Zero amount row,0
+2026-01-12,Zomato dinner,-860

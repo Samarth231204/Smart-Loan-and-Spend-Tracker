@@ -1,0 +1,1001 @@
+date,description,amount
+2026-01-01,Salary credit,85000.00
+2026-01-01,House rent,-22000.00
+2026-01-01,ATM withdrawal,-3929.52
+2026-01-01,ATM withdrawal,-1879.74
+2026-01-02,IndiGo flight,-6966.21
+2026-01-03,Home loan EMI,-12500.00
+2026-01-03,Flipkart order,-299.74
+2026-01-03,Swiggy order,-552.73
+2026-01-03,Big Bazaar groceries,-1522.61
+2026-01-04,IndiGo flight,-5599.22
+2026-01-05,Car loan EMI,-8200.00
+2026-01-05,Swiggy order,-416.76
+2026-01-05,Flipkart order,-3599.51
+2026-01-05,IRCTC train ticket,-834.65
+2026-01-07,IndiGo flight,-10485.99
+2026-01-07,Myntra fashion,-1549.35
+2026-01-07,Uber trip,-294.93
+2026-01-07,Myntra fashion,-1410.15
+2026-01-08,Myntra fashion,-2637.84
+2026-01-08,Flipkart order,-730.13
+2026-01-08,Zomato dinner,-663.17
+2026-01-09,Zomato dinner,-890.50
+2026-01-09,ATM withdrawal,-4374.87
+2026-01-10,Swiggy order,-539.97
+2026-01-10,Electricity bill,-2420.17
+2026-01-10,Electricity bill,-966.97
+2026-01-10,Flipkart order,-3498.07
+2026-01-11,Myntra fashion,-3927.30
+2026-01-11,Uber trip,-420.58
+2026-01-11,Zomato dinner,-305.60
+2026-01-11,Ola ride,-322.55
+2026-01-12,Big Bazaar groceries,-1167.79
+2026-01-12,IndiGo flight,-9839.92
+2026-01-12,Big Bazaar groceries,-1749.42
+2026-01-13,Uber trip,-183.19
+2026-01-13,Big Bazaar groceries,-1660.86
+2026-01-13,Flipkart order,-911.49
+2026-01-14,Myntra fashion,-3238.72
+2026-01-14,Flipkart order,-570.52
+2026-01-14,Flipkart order,-4693.67
+2026-01-14,ATM withdrawal,-3030.67
+2026-01-14,Zomato dinner,-1471.95
+2026-01-15,Netflix subscription,-649.00
+2026-01-15,ATM withdrawal,-1580.17
+2026-01-15,Myntra fashion,-2196.05
+2026-01-16,Ola ride,-446.30
+2026-01-16,Uber trip,-565.20
+2026-01-16,Ola ride,-119.14
+2026-01-16,ATM withdrawal,-931.46
+2026-01-16,Uber trip,-147.91
+2026-01-17,Zomato dinner,-790.27
+2026-01-17,Uber trip,-438.36
+2026-01-17,Zomato dinner,-200.47
+2026-01-17,Flipkart order,-1572.90
+2026-01-17,Zomato dinner,-594.50
+2026-01-18,Ola ride,-487.12
+2026-01-18,Myntra fashion,-2262.41
+2026-01-18,Zomato dinner,-324.17
+2026-01-19,Amazon purchase,-3956.07
+2026-01-19,ATM withdrawal,-3573.22
+2026-01-19,Swiggy order,-616.15
+2026-01-20,Electricity bill,-1209.78
+2026-01-20,Swiggy order,-174.76
+2026-01-21,Uber trip,-511.06
+2026-01-22,IndiGo flight,-10472.57
+2026-01-22,Big Bazaar groceries,-3112.29
+2026-01-23,Flipkart order,-294.21
+2026-01-23,Ola ride,-321.71
+2026-01-23,Zomato dinner,-1192.33
+2026-01-23,Zomato dinner,-1131.89
+2026-01-24,IRCTC train ticket,-1020.55
+2026-01-24,Zomato dinner,-258.50
+2026-01-25,IRCTC train ticket,-2217.24
+2026-01-25,Ola ride,-135.65
+2026-01-25,IndiGo flight,-5378.89
+2026-01-25,Big Bazaar groceries,-3279.70
+2026-01-26,Amazon purchase,-5863.49
+2026-01-26,Myntra fashion,-1896.28
+2026-01-26,Myntra fashion,-2708.02
+2026-01-26,Big Bazaar groceries,-1178.39
+2026-01-26,Ola ride,-299.41
+2026-01-26,IRCTC train ticket,-1748.13
+2026-01-26,Big Bazaar groceries,-1871.44
+2026-01-27,IRCTC train ticket,-1642.06
+2026-01-27,Ola ride,-151.83
+2026-01-27,ATM withdrawal,-4009.68
+2026-01-28,Swiggy order,-788.05
+2026-02-01,Salary credit,85000.00
+2026-02-01,House rent,-22000.00
+2026-02-01,Flipkart order,-1554.87
+2026-02-01,IRCTC train ticket,-1860.30
+2026-02-01,Ola ride,-124.75
+2026-02-01,IndiGo flight,-11197.09
+2026-02-02,Electricity bill,-1400.25
+2026-02-02,Flipkart order,-1285.71
+2026-02-02,Flipkart order,-2539.54
+2026-02-02,Uber trip,-237.33
+2026-02-03,Home loan EMI,-12500.00
+2026-02-03,Big Bazaar groceries,-1878.01
+2026-02-03,Swiggy order,-636.75
+2026-02-03,Myntra fashion,-3101.20
+2026-02-03,IRCTC train ticket,-1185.56
+2026-02-03,ATM withdrawal,-3091.46
+2026-02-04,ATM withdrawal,-3767.58
+2026-02-04,Myntra fashion,-1254.98
+2026-02-05,Car loan EMI,-8200.00
+2026-02-05,Amazon purchase,-404.33
+2026-02-05,IndiGo flight,-3532.10
+2026-02-05,Uber trip,-522.76
+2026-02-05,Electricity bill,-2067.38
+2026-02-05,IRCTC train ticket,-1302.40
+2026-02-06,ATM withdrawal,-3461.76
+2026-02-06,Big Bazaar groceries,-2798.56
+2026-02-06,ATM withdrawal,-3708.52
+2026-02-07,Big Bazaar groceries,-3283.90
+2026-02-07,Electricity bill,-901.82
+2026-02-08,Swiggy order,-522.26
+2026-02-08,IndiGo flight,-11844.97
+2026-02-08,Swiggy order,-341.39
+2026-02-08,Ola ride,-260.80
+2026-02-08,Uber trip,-188.75
+2026-02-08,Flipkart order,-972.03
+2026-02-09,Flipkart order,-2406.34
+2026-02-09,Amazon purchase,-765.41
+2026-02-09,Myntra fashion,-3380.75
+2026-02-10,Big Bazaar groceries,-3472.24
+2026-02-10,ATM withdrawal,-4757.11
+2026-02-10,Flipkart order,-4408.98
+2026-02-11,Swiggy order,-285.70
+2026-02-11,Myntra fashion,-2804.09
+2026-02-12,Electricity bill,-1816.49
+2026-02-12,Myntra fashion,-1440.06
+2026-02-12,Swiggy order,-546.13
+2026-02-12,Flipkart order,-1837.84
+2026-02-12,Amazon purchase,-4539.94
+2026-02-12,Uber trip,-323.25
+2026-02-12,IndiGo flight,-11174.95
+2026-02-13,IRCTC train ticket,-855.97
+2026-02-13,Flipkart order,-2349.81
+2026-02-14,Myntra fashion,-1562.39
+2026-02-14,Swiggy order,-836.48
+2026-02-14,Big Bazaar groceries,-791.06
+2026-02-15,Netflix subscription,-649.00
+2026-02-15,Zomato dinner,-552.27
+2026-02-15,Myntra fashion,-959.82
+2026-02-15,Flipkart order,-4625.63
+2026-02-15,ATM withdrawal,-1090.02
+2026-02-15,Electricity bill,-1804.37
+2026-02-15,Uber trip,-344.82
+2026-02-15,Myntra fashion,-1491.49
+2026-02-16,Flipkart order,-2772.87
+2026-02-16,Swiggy order,-364.37
+2026-02-17,Flipkart order,-3709.96
+2026-02-17,Swiggy order,-405.58
+2026-02-17,Uber trip,-184.34
+2026-02-17,ATM withdrawal,-2540.68
+2026-02-17,IndiGo flight,-9435.24
+2026-02-17,ATM withdrawal,-1474.94
+2026-02-17,Flipkart order,-1205.40
+2026-02-18,Swiggy order,-218.74
+2026-02-18,IndiGo flight,-10072.80
+2026-02-18,Myntra fashion,-1551.23
+2026-02-19,Myntra fashion,-3142.35
+2026-02-20,Electricity bill,-1064.85
+2026-02-20,Amazon purchase,-2061.91
+2026-02-20,Ola ride,-195.98
+2026-02-20,Big Bazaar groceries,-739.41
+2026-02-20,Uber trip,-527.34
+2026-02-21,ATM withdrawal,-3967.62
+2026-02-22,ATM withdrawal,-2486.69
+2026-02-23,Amazon purchase,-1466.25
+2026-02-23,ATM withdrawal,-1920.38
+2026-02-23,IndiGo flight,-10832.70
+2026-02-23,Electricity bill,-1437.16
+2026-02-23,Myntra fashion,-2556.46
+2026-02-23,ATM withdrawal,-1168.88
+2026-02-23,ATM withdrawal,-3589.02
+2026-02-26,Flipkart order,-3574.07
+2026-02-26,Myntra fashion,-2284.65
+2026-02-27,Swiggy order,-330.68
+2026-02-27,Flipkart order,-1366.12
+2026-02-27,IndiGo flight,-4360.02
+2026-02-28,Myntra fashion,-1382.17
+2026-03-01,Salary credit,85000.00
+2026-03-01,House rent,-22000.00
+2026-03-01,IRCTC train ticket,-2000.70
+2026-03-02,Swiggy order,-533.40
+2026-03-02,Ola ride,-389.06
+2026-03-02,Amazon purchase,-4275.07
+2026-03-02,Ola ride,-129.67
+2026-03-02,Swiggy order,-589.28
+2026-03-03,Home loan EMI,-12500.00
+2026-03-03,Swiggy order,-829.68
+2026-03-03,Big Bazaar groceries,-2548.82
+2026-03-03,Amazon purchase,-5852.88
+2026-03-04,IRCTC train ticket,-1552.43
+2026-03-04,IndiGo flight,-4953.91
+2026-03-05,Car loan EMI,-8200.00
+2026-03-05,Flipkart order,-3015.50
+2026-03-05,ATM withdrawal,-2683.55
+2026-03-06,Big Bazaar groceries,-789.23
+2026-03-06,Flipkart order,-4873.59
+2026-03-07,Amazon purchase,-3280.04
+2026-03-07,IndiGo flight,-6139.52
+2026-03-07,Zomato dinner,-694.95
+2026-03-07,Electricity bill,-2309.33
+2026-03-08,Myntra fashion,-3712.10
+2026-03-08,Myntra fashion,-3899.93
+2026-03-08,Zomato dinner,-1335.24
+2026-03-08,Myntra fashion,-1331.52
+2026-03-09,Swiggy order,-897.77
+2026-03-09,Myntra fashion,-2107.89
+2026-03-09,Big Bazaar groceries,-3284.71
+2026-03-09,Electricity bill,-2120.54
+2026-03-09,Ola ride,-358.07
+2026-03-09,Amazon purchase,-2413.37
+2026-03-10,IRCTC train ticket,-1087.74
+2026-03-11,ATM withdrawal,-1004.51
+2026-03-11,ATM withdrawal,-3227.82
+2026-03-12,ATM withdrawal,-3908.22
+2026-03-12,Big Bazaar groceries,-552.76
+2026-03-12,IRCTC train ticket,-1148.97
+2026-03-12,Ola ride,-355.91
+2026-03-13,Big Bazaar groceries,-1223.74
+2026-03-13,Flipkart order,-604.69
+2026-03-13,Ola ride,-355.67
+2026-03-13,Electricity bill,-1068.08
+2026-03-14,Uber trip,-420.87
+2026-03-14,Amazon purchase,-4646.23
+2026-03-14,Big Bazaar groceries,-3083.21
+2026-03-15,Netflix subscription,-649.00
+2026-03-15,Zomato dinner,-909.77
+2026-03-15,ATM withdrawal,-4552.57
+2026-03-15,IRCTC train ticket,-1748.04
+2026-03-16,Ola ride,-150.48
+2026-03-16,IRCTC train ticket,-912.34
+2026-03-17,Ola ride,-196.45
+2026-03-17,Electricity bill,-1268.97
+2026-03-17,IndiGo flight,-9583.86
+2026-03-18,IndiGo flight,-6084.53
+2026-03-18,Myntra fashion,-3761.73
+2026-03-19,ATM withdrawal,-1083.15
+2026-03-19,Big Bazaar groceries,-711.28
+2026-03-19,Big Bazaar groceries,-1901.04
+2026-03-20,Ola ride,-208.18
+2026-03-20,Amazon purchase,-705.44
+2026-03-20,Myntra fashion,-2421.91
+2026-03-20,Electricity bill,-1858.51
+2026-03-21,Swiggy order,-515.05
+2026-03-22,Ola ride,-174.79
+2026-03-22,Ola ride,-480.40
+2026-03-22,ATM withdrawal,-1148.97
+2026-03-23,Zomato dinner,-1340.59
+2026-03-23,IRCTC train ticket,-2304.99
+2026-03-23,Zomato dinner,-229.62
+2026-03-24,Amazon purchase,-1349.28
+2026-03-24,Electricity bill,-1880.08
+2026-03-24,Ola ride,-476.93
+2026-03-24,IndiGo flight,-7799.33
+2026-03-24,Uber trip,-141.24
+2026-03-24,Myntra fashion,-2710.69
+2026-03-24,Uber trip,-101.29
+2026-03-25,IRCTC train ticket,-2015.43
+2026-03-25,Myntra fashion,-2233.16
+2026-03-25,Myntra fashion,-2005.16
+2026-03-26,Myntra fashion,-1256.78
+2026-03-26,Swiggy order,-344.43
+2026-03-27,Electricity bill,-1574.00
+2026-03-28,ATM withdrawal,-1105.96
+2026-03-28,Big Bazaar groceries,-2859.80
+2026-03-28,Swiggy order,-579.87
+2026-03-28,Electricity bill,-1966.38
+2026-04-01,Salary credit,85000.00
+2026-04-01,House rent,-22000.00
+2026-04-01,Electricity bill,-1681.95
+2026-04-01,Amazon purchase,-1672.21
+2026-04-01,Myntra fashion,-1428.59
+2026-04-02,IRCTC train ticket,-819.83
+2026-04-02,Amazon purchase,-757.35
+2026-04-02,Big Bazaar groceries,-2100.33
+2026-04-03,Home loan EMI,-12500.00
+2026-04-03,Electricity bill,-2372.76
+2026-04-03,Flipkart order,-1002.58
+2026-04-04,Uber trip,-326.72
+2026-04-04,IRCTC train ticket,-2182.10
+2026-04-04,Uber trip,-545.34
+2026-04-04,Ola ride,-185.42
+2026-04-05,Car loan EMI,-8200.00
+2026-04-05,IndiGo flight,-4575.23
+2026-04-05,Big Bazaar groceries,-2393.76
+2026-04-06,Uber trip,-467.50
+2026-04-06,IRCTC train ticket,-975.46
+2026-04-06,Myntra fashion,-2300.36
+2026-04-06,IRCTC train ticket,-1630.21
+2026-04-06,Electricity bill,-2427.53
+2026-04-06,Big Bazaar groceries,-1982.92
+2026-04-07,Flipkart order,-704.32
+2026-04-07,Swiggy order,-346.14
+2026-04-07,Swiggy order,-377.67
+2026-04-07,Uber trip,-340.07
+2026-04-07,ATM withdrawal,-2858.11
+2026-04-07,Flipkart order,-1059.51
+2026-04-08,IRCTC train ticket,-1733.71
+2026-04-08,Ola ride,-126.76
+2026-04-09,Big Bazaar groceries,-2131.89
+2026-04-09,Flipkart order,-3019.46
+2026-04-10,Swiggy order,-410.37
+2026-04-10,IRCTC train ticket,-1291.38
+2026-04-10,Uber trip,-368.51
+2026-04-10,Myntra fashion,-972.72
+2026-04-10,IRCTC train ticket,-912.93
+2026-04-11,IRCTC train ticket,-1554.35
+2026-04-11,Swiggy order,-729.34
+2026-04-11,Flipkart order,-3786.28
+2026-04-11,Uber trip,-284.65
+2026-04-12,Zomato dinner,-1138.18
+2026-04-12,Flipkart order,-1715.30
+2026-04-12,Electricity bill,-1231.96
+2026-04-12,Big Bazaar groceries,-2686.60
+2026-04-12,Zomato dinner,-1291.95
+2026-04-12,Ola ride,-329.20
+2026-04-13,IndiGo flight,-3727.33
+2026-04-13,Ola ride,-288.84
+2026-04-13,Ola ride,-366.89
+2026-04-13,Zomato dinner,-515.32
+2026-04-14,Zomato dinner,-1432.37
+2026-04-15,Netflix subscription,-649.00
+2026-04-15,IRCTC train ticket,-1741.78
+2026-04-15,IRCTC train ticket,-601.13
+2026-04-16,Big Bazaar groceries,-697.04
+2026-04-16,Amazon purchase,-5504.78
+2026-04-17,Flipkart order,-4010.73
+2026-04-18,Swiggy order,-631.04
+2026-04-18,Flipkart order,-2001.20
+2026-04-18,Myntra fashion,-1303.47
+2026-04-19,ATM withdrawal,-2896.55
+2026-04-19,Electricity bill,-1379.12
+2026-04-19,Amazon purchase,-440.58
+2026-04-19,Zomato dinner,-473.19
+2026-04-19,Big Bazaar groceries,-2325.41
+2026-04-20,Amazon purchase,-5749.50
+2026-04-20,Flipkart order,-3847.01
+2026-04-20,Swiggy order,-202.12
+2026-04-21,Big Bazaar groceries,-1780.54
+2026-04-22,IndiGo flight,-9313.08
+2026-04-23,Electricity bill,-2162.54
+2026-04-23,Amazon purchase,-4000.36
+2026-04-24,Myntra fashion,-945.56
+2026-04-24,ATM withdrawal,-3486.51
+2026-04-25,IRCTC train ticket,-1383.75
+2026-04-25,Big Bazaar groceries,-2173.85
+2026-04-25,Amazon purchase,-5089.21
+2026-04-25,ATM withdrawal,-3614.96
+2026-04-26,Flipkart order,-4660.03
+2026-04-26,IRCTC train ticket,-1914.19
+2026-04-26,Zomato dinner,-1105.93
+2026-04-26,Amazon purchase,-838.87
+2026-04-27,Flipkart order,-4395.10
+2026-04-27,Zomato dinner,-838.76
+2026-04-27,Flipkart order,-1879.18
+2026-04-28,IRCTC train ticket,-2194.94
+2026-04-28,Big Bazaar groceries,-2666.10
+2026-05-01,Salary credit,85000.00
+2026-05-01,House rent,-22000.00
+2026-05-01,Flipkart order,-585.49
+2026-05-02,Electricity bill,-1016.61
+2026-05-02,Flipkart order,-2496.49
+2026-05-02,ATM withdrawal,-4555.74
+2026-05-02,Zomato dinner,-1036.45
+2026-05-02,Myntra fashion,-1285.60
+2026-05-02,IRCTC train ticket,-1723.75
+2026-05-02,Amazon purchase,-3975.26
+2026-05-03,Home loan EMI,-12500.00
+2026-05-03,Amazon purchase,-4707.62
+2026-05-03,Flipkart order,-3823.59
+2026-05-03,Big Bazaar groceries,-1630.18
+2026-05-04,Myntra fashion,-1006.28
+2026-05-04,Zomato dinner,-1481.65
+2026-05-04,Zomato dinner,-213.93
+2026-05-04,Myntra fashion,-2702.90
+2026-05-04,Electricity bill,-1587.94
+2026-05-05,Car loan EMI,-8200.00
+2026-05-05,Electricity bill,-2090.35
+2026-05-06,Flipkart order,-1285.77
+2026-05-07,ATM withdrawal,-3433.91
+2026-05-07,Ola ride,-479.90
+2026-05-08,Electricity bill,-942.40
+2026-05-08,Swiggy order,-697.57
+2026-05-09,Myntra fashion,-3177.51
+2026-05-09,Zomato dinner,-509.69
+2026-05-10,ATM withdrawal,-2051.31
+2026-05-10,Uber trip,-105.35
+2026-05-10,Big Bazaar groceries,-2554.84
+2026-05-11,Ola ride,-275.67
+2026-05-11,Amazon purchase,-4379.68
+2026-05-11,Zomato dinner,-1000.79
+2026-05-12,Myntra fashion,-3441.89
+2026-05-12,Zomato dinner,-620.84
+2026-05-13,Amazon purchase,-1190.86
+2026-05-13,Flipkart order,-4025.70
+2026-05-13,Amazon purchase,-916.34
+2026-05-13,Flipkart order,-4551.30
+2026-05-14,Swiggy order,-549.96
+2026-05-14,IRCTC train ticket,-572.65
+2026-05-14,Myntra fashion,-3684.93
+2026-05-14,Uber trip,-576.29
+2026-05-14,Amazon purchase,-4967.28
+2026-05-14,Electricity bill,-2463.01
+2026-05-15,Netflix subscription,-649.00
+2026-05-15,Electricity bill,-2004.16
+2026-05-15,ATM withdrawal,-3987.86
+2026-05-15,Swiggy order,-747.29
+2026-05-15,Myntra fashion,-3789.81
+2026-05-15,IndiGo flight,-11962.18
+2026-05-15,Uber trip,-483.68
+2026-05-15,Big Bazaar groceries,-2472.41
+2026-05-16,Uber trip,-205.58
+2026-05-17,Flipkart order,-3494.68
+2026-05-17,IRCTC train ticket,-693.92
+2026-05-17,ATM withdrawal,-2608.25
+2026-05-17,IndiGo flight,-10305.62
+2026-05-18,IRCTC train ticket,-1922.69
+2026-05-18,Big Bazaar groceries,-1959.13
+2026-05-18,Myntra fashion,-2878.60
+2026-05-19,Uber trip,-392.14
+2026-05-19,IndiGo flight,-10332.78
+2026-05-19,Uber trip,-270.53
+2026-05-20,IndiGo flight,-9997.75
+2026-05-20,IndiGo flight,-6039.63
+2026-05-21,Amazon purchase,-3284.60
+2026-05-21,Swiggy order,-227.71
+2026-05-21,Zomato dinner,-1164.38
+2026-05-22,Amazon purchase,-2133.24
+2026-05-22,Uber trip,-305.30
+2026-05-23,Ola ride,-196.18
+2026-05-24,Uber trip,-359.95
+2026-05-25,Ola ride,-131.18
+2026-05-25,Myntra fashion,-3423.34
+2026-05-26,Uber trip,-84.55
+2026-05-27,IRCTC train ticket,-2223.66
+2026-05-27,Ola ride,-316.65
+2026-05-27,Amazon purchase,-3079.99
+2026-05-27,Zomato dinner,-360.85
+2026-05-27,Flipkart order,-3392.28
+2026-05-27,Amazon purchase,-1102.83
+2026-05-27,Uber trip,-556.57
+2026-05-28,Electricity bill,-1885.91
+2026-05-28,Big Bazaar groceries,-3025.11
+2026-05-28,Big Bazaar groceries,-2381.34
+2026-06-01,Salary credit,85000.00
+2026-06-01,House rent,-22000.00
+2026-06-01,Myntra fashion,-2864.51
+2026-06-01,Amazon purchase,-3519.30
+2026-06-01,IndiGo flight,-7731.85
+2026-06-02,IndiGo flight,-5962.23
+2026-06-02,ATM withdrawal,-4753.97
+2026-06-03,Home loan EMI,-12500.00
+2026-06-03,Swiggy order,-283.70
+2026-06-03,ATM withdrawal,-3131.22
+2026-06-04,Flipkart order,-3382.15
+2026-06-05,Car loan EMI,-8200.00
+2026-06-05,Myntra fashion,-1399.78
+2026-06-05,Swiggy order,-519.98
+2026-06-06,IRCTC train ticket,-1900.07
+2026-06-07,Myntra fashion,-836.19
+2026-06-07,Uber trip,-321.08
+2026-06-07,Amazon purchase,-813.18
+2026-06-07,Electricity bill,-1572.40
+2026-06-07,Ola ride,-380.65
+2026-06-07,Flipkart order,-3792.73
+2026-06-08,Big Bazaar groceries,-1976.64
+2026-06-08,Electricity bill,-1727.56
+2026-06-08,IRCTC train ticket,-1963.08
+2026-06-09,IndiGo flight,-11515.24
+2026-06-10,IndiGo flight,-9004.87
+2026-06-10,IndiGo flight,-9690.02
+2026-06-10,Flipkart order,-4350.25
+2026-06-12,IRCTC train ticket,-1575.55
+2026-06-12,Swiggy order,-382.28
+2026-06-12,IndiGo flight,-5475.97
+2026-06-12,Electricity bill,-1213.04
+2026-06-13,ATM withdrawal,-4114.15
+2026-06-13,Ola ride,-321.26
+2026-06-13,Myntra fashion,-1035.97
+2026-06-14,Myntra fashion,-2457.34
+2026-06-14,Electricity bill,-1610.31
+2026-06-15,Netflix subscription,-649.00
+2026-06-15,Uber trip,-200.51
+2026-06-15,Uber trip,-173.81
+2026-06-15,Ola ride,-438.11
+2026-06-15,Flipkart order,-4994.21
+2026-06-15,IndiGo flight,-10873.55
+2026-06-16,Ola ride,-142.31
+2026-06-17,Uber trip,-446.62
+2026-06-17,IRCTC train ticket,-971.02
+2026-06-18,IRCTC train ticket,-1902.50
+2026-06-18,Uber trip,-245.61
+2026-06-18,Swiggy order,-335.14
+2026-06-18,Zomato dinner,-1138.14
+2026-06-18,IndiGo flight,-7701.98
+2026-06-18,Swiggy order,-821.06
+2026-06-19,Big Bazaar groceries,-3333.37
+2026-06-19,Swiggy order,-339.59
+2026-06-19,Amazon purchase,-1492.01
+2026-06-21,Flipkart order,-3904.92
+2026-06-22,IndiGo flight,-11513.79
+2026-06-23,Swiggy order,-223.09
+2026-06-23,Electricity bill,-2240.01
+2026-06-23,Flipkart order,-1505.80
+2026-06-24,IRCTC train ticket,-758.97
+2026-06-24,ATM withdrawal,-2515.70
+2026-06-24,Electricity bill,-1847.46
+2026-06-24,Big Bazaar groceries,-2334.04
+2026-06-25,Myntra fashion,-3685.72
+2026-06-26,Electricity bill,-1123.16
+2026-06-26,IndiGo flight,-9960.78
+2026-06-26,ATM withdrawal,-1624.06
+2026-06-26,Uber trip,-282.20
+2026-06-26,Electricity bill,-1225.33
+2026-06-27,Uber trip,-95.37
+2026-06-27,Ola ride,-427.82
+2026-06-27,Swiggy order,-470.25
+2026-06-27,Electricity bill,-1479.51
+2026-06-28,Big Bazaar groceries,-2175.47
+2026-06-28,Flipkart order,-1623.68
+2026-07-01,Salary credit,85000.00
+2026-07-01,House rent,-22000.00
+2026-07-01,IRCTC train ticket,-2113.97
+2026-07-01,Uber trip,-244.68
+2026-07-01,Amazon purchase,-1744.92
+2026-07-01,Ola ride,-436.30
+2026-07-02,IndiGo flight,-4272.04
+2026-07-02,Zomato dinner,-290.14
+2026-07-02,ATM withdrawal,-1781.64
+2026-07-02,Flipkart order,-3313.95
+2026-07-02,Uber trip,-341.26
+2026-07-03,Home loan EMI,-12500.00
+2026-07-03,Zomato dinner,-837.86
+2026-07-03,Ola ride,-158.22
+2026-07-03,Swiggy order,-544.52
+2026-07-03,Electricity bill,-2332.89
+2026-07-04,Big Bazaar groceries,-3181.76
+2026-07-04,Electricity bill,-1656.52
+2026-07-05,Car loan EMI,-8200.00
+2026-07-05,IndiGo flight,-4230.01
+2026-07-05,Zomato dinner,-501.97
+2026-07-05,Big Bazaar groceries,-2649.17
+2026-07-06,IndiGo flight,-5110.57
+2026-07-06,Myntra fashion,-3541.03
+2026-07-06,IRCTC train ticket,-2207.10
+2026-07-07,Myntra fashion,-2663.53
+2026-07-08,Flipkart order,-2755.23
+2026-07-09,Amazon purchase,-5931.39
+2026-07-09,Swiggy order,-410.45
+2026-07-09,Electricity bill,-1225.28
+2026-07-10,Amazon purchase,-3362.56
+2026-07-11,Ola ride,-359.46
+2026-07-15,Netflix subscription,-649.00
+2026-07-15,IndiGo flight,-10019.69
+2026-07-15,Amazon purchase,-2054.41
+2026-07-15,Electricity bill,-2171.48
+2026-07-15,Ola ride,-272.53
+2026-07-16,Swiggy order,-638.60
+2026-07-16,Big Bazaar groceries,-2393.47
+2026-07-17,Electricity bill,-2335.49
+2026-07-17,Uber trip,-385.29
+2026-07-17,IRCTC train ticket,-1230.93
+2026-07-18,Swiggy order,-541.01
+2026-07-19,Electricity bill,-1370.62
+2026-07-19,Zomato dinner,-776.01
+2026-07-19,Amazon purchase,-4650.78
+2026-07-19,IndiGo flight,-11327.53
+2026-07-20,Flipkart order,-1401.65
+2026-07-20,Electricity bill,-2498.55
+2026-07-21,ATM withdrawal,-1870.20
+2026-07-21,Swiggy order,-415.26
+2026-07-22,IndiGo flight,-8843.92
+2026-07-22,Zomato dinner,-1390.48
+2026-07-22,Flipkart order,-4336.21
+2026-07-22,IRCTC train ticket,-1679.17
+2026-07-22,Big Bazaar groceries,-3364.21
+2026-07-22,Flipkart order,-1003.62
+2026-07-23,IRCTC train ticket,-1379.94
+2026-07-23,Flipkart order,-1085.33
+2026-07-25,Ola ride,-192.83
+2026-07-25,Swiggy order,-587.24
+2026-07-26,Uber trip,-443.33
+2026-07-26,Electricity bill,-1061.36
+2026-07-26,IndiGo flight,-10788.99
+2026-07-27,Amazon purchase,-2158.03
+2026-07-28,Swiggy order,-713.36
+2026-08-01,Salary credit,85000.00
+2026-08-01,House rent,-22000.00
+2026-08-01,Amazon purchase,-1448.63
+2026-08-01,Swiggy order,-168.72
+2026-08-01,Flipkart order,-2373.72
+2026-08-01,Ola ride,-432.98
+2026-08-02,Flipkart order,-1527.96
+2026-08-02,Big Bazaar groceries,-1397.46
+2026-08-03,Home loan EMI,-12500.00
+2026-08-03,IRCTC train ticket,-2402.04
+2026-08-03,IndiGo flight,-11600.22
+2026-08-04,Ola ride,-129.35
+2026-08-04,ATM withdrawal,-3013.06
+2026-08-04,Ola ride,-232.06
+2026-08-04,Myntra fashion,-2504.59
+2026-08-05,Car loan EMI,-8200.00
+2026-08-05,Big Bazaar groceries,-1287.11
+2026-08-05,Uber trip,-548.18
+2026-08-05,Uber trip,-207.82
+2026-08-05,Flipkart order,-1106.21
+2026-08-06,Myntra fashion,-3048.60
+2026-08-06,Big Bazaar groceries,-3328.87
+2026-08-06,Uber trip,-316.50
+2026-08-06,Amazon purchase,-2725.11
+2026-08-07,IRCTC train ticket,-1305.21
+2026-08-07,Big Bazaar groceries,-2886.57
+2026-08-08,ATM withdrawal,-3119.25
+2026-08-08,Swiggy order,-470.23
+2026-08-08,Big Bazaar groceries,-797.39
+2026-08-09,Swiggy order,-339.04
+2026-08-09,Flipkart order,-2351.50
+2026-08-09,IndiGo flight,-9999.65
+2026-08-10,Swiggy order,-359.46
+2026-08-10,ATM withdrawal,-3172.99
+2026-08-10,IRCTC train ticket,-721.33
+2026-08-11,Electricity bill,-1847.98
+2026-08-11,Electricity bill,-2339.10
+2026-08-12,Flipkart order,-357.15
+2026-08-12,IRCTC train ticket,-410.52
+2026-08-12,IndiGo flight,-4341.28
+2026-08-12,Flipkart order,-2157.38
+2026-08-12,IRCTC train ticket,-1894.27
+2026-08-13,Amazon purchase,-5545.84
+2026-08-13,Big Bazaar groceries,-1484.16
+2026-08-14,Ola ride,-289.54
+2026-08-14,Flipkart order,-813.67
+2026-08-15,Netflix subscription,-649.00
+2026-08-15,Amazon purchase,-3347.47
+2026-08-16,Electricity bill,-2434.43
+2026-08-17,IRCTC train ticket,-568.23
+2026-08-18,IRCTC train ticket,-586.51
+2026-08-18,Ola ride,-396.74
+2026-08-18,Zomato dinner,-894.42
+2026-08-18,Amazon purchase,-2327.17
+2026-08-18,Amazon purchase,-3680.33
+2026-08-18,Big Bazaar groceries,-3426.15
+2026-08-18,Uber trip,-439.47
+2026-08-18,IRCTC train ticket,-789.44
+2026-08-19,Swiggy order,-320.87
+2026-08-19,Zomato dinner,-241.91
+2026-08-19,IRCTC train ticket,-2084.97
+2026-08-19,Uber trip,-367.96
+2026-08-20,Amazon purchase,-1711.41
+2026-08-21,Amazon purchase,-3632.61
+2026-08-21,Zomato dinner,-1234.51
+2026-08-21,Ola ride,-486.45
+2026-08-22,Flipkart order,-4341.54
+2026-08-22,Electricity bill,-2250.20
+2026-08-22,Myntra fashion,-2332.92
+2026-08-23,Swiggy order,-326.19
+2026-08-23,Myntra fashion,-2299.97
+2026-08-24,IndiGo flight,-9235.13
+2026-08-24,Zomato dinner,-773.72
+2026-08-24,ATM withdrawal,-1528.14
+2026-08-24,Zomato dinner,-1407.59
+2026-08-24,Ola ride,-168.50
+2026-08-24,ATM withdrawal,-2350.52
+2026-08-24,Ola ride,-208.60
+2026-08-25,ATM withdrawal,-3351.88
+2026-08-27,Myntra fashion,-2469.40
+2026-08-27,Zomato dinner,-435.55
+2026-08-28,Electricity bill,-1306.25
+2026-09-01,Salary credit,85000.00
+2026-09-01,House rent,-22000.00
+2026-09-01,Ola ride,-172.33
+2026-09-01,Uber trip,-270.01
+2026-09-01,Big Bazaar groceries,-2695.22
+2026-09-01,Swiggy order,-394.89
+2026-09-02,Amazon purchase,-1666.74
+2026-09-02,Uber trip,-489.85
+2026-09-02,Electricity bill,-1041.74
+2026-09-03,Home loan EMI,-12500.00
+2026-09-03,Big Bazaar groceries,-989.78
+2026-09-03,Swiggy order,-411.14
+2026-09-03,Flipkart order,-4000.30
+2026-09-03,IndiGo flight,-10493.31
+2026-09-03,Ola ride,-174.49
+2026-09-04,Electricity bill,-1613.00
+2026-09-04,Swiggy order,-404.80
+2026-09-04,Zomato dinner,-675.75
+2026-09-04,Uber trip,-146.73
+2026-09-05,Car loan EMI,-8200.00
+2026-09-05,IRCTC train ticket,-1302.13
+2026-09-06,Ola ride,-106.48
+2026-09-06,Myntra fashion,-3435.18
+2026-09-06,ATM withdrawal,-871.34
+2026-09-06,Myntra fashion,-3824.76
+2026-09-09,Myntra fashion,-1955.25
+2026-09-09,Uber trip,-532.22
+2026-09-10,ATM withdrawal,-1609.46
+2026-09-10,Swiggy order,-500.69
+2026-09-10,Big Bazaar groceries,-2272.64
+2026-09-10,Big Bazaar groceries,-2087.11
+2026-09-11,IndiGo flight,-5678.80
+2026-09-11,Flipkart order,-3223.78
+2026-09-11,Swiggy order,-766.91
+2026-09-11,IndiGo flight,-7986.82
+2026-09-12,Electricity bill,-1160.76
+2026-09-12,Amazon purchase,-1115.75
+2026-09-12,Uber trip,-365.67
+2026-09-13,Flipkart order,-4014.29
+2026-09-13,Myntra fashion,-1461.00
+2026-09-13,Electricity bill,-2222.15
+2026-09-14,IRCTC train ticket,-2038.75
+2026-09-14,ATM withdrawal,-4229.32
+2026-09-15,Netflix subscription,-649.00
+2026-09-15,IRCTC train ticket,-718.83
+2026-09-15,Ola ride,-165.49
+2026-09-15,Electricity bill,-1193.93
+2026-09-15,Uber trip,-435.55
+2026-09-16,Ola ride,-175.79
+2026-09-16,Swiggy order,-768.45
+2026-09-18,Swiggy order,-599.18
+2026-09-18,IndiGo flight,-6202.30
+2026-09-19,Electricity bill,-1438.23
+2026-09-19,Flipkart order,-3793.78
+2026-09-20,Big Bazaar groceries,-1669.74
+2026-09-20,Zomato dinner,-1136.14
+2026-09-20,Swiggy order,-746.54
+2026-09-21,Myntra fashion,-2947.35
+2026-09-21,ATM withdrawal,-4389.68
+2026-09-21,Uber trip,-316.06
+2026-09-21,IRCTC train ticket,-598.12
+2026-09-21,Myntra fashion,-2494.24
+2026-09-21,Big Bazaar groceries,-1287.99
+2026-09-22,Zomato dinner,-1176.10
+2026-09-22,Big Bazaar groceries,-2444.14
+2026-09-23,Swiggy order,-836.55
+2026-09-24,Flipkart order,-957.69
+2026-09-24,Ola ride,-425.44
+2026-09-25,Flipkart order,-1655.29
+2026-09-27,Uber trip,-115.02
+2026-09-27,Big Bazaar groceries,-574.93
+2026-09-27,Big Bazaar groceries,-821.12
+2026-09-28,IRCTC train ticket,-2002.85
+2026-09-28,Flipkart order,-2253.02
+2026-10-01,Salary credit,85000.00
+2026-10-01,House rent,-22000.00
+2026-10-01,Uber trip,-240.70
+2026-10-01,Uber trip,-138.22
+2026-10-01,IndiGo flight,-11944.61
+2026-10-02,Amazon purchase,-2233.91
+2026-10-03,Home loan EMI,-12500.00
+2026-10-03,Electricity bill,-1380.77
+2026-10-03,Ola ride,-181.42
+2026-10-03,Uber trip,-348.79
+2026-10-03,Flipkart order,-2005.92
+2026-10-03,Ola ride,-496.25
+2026-10-04,Flipkart order,-3973.89
+2026-10-04,Big Bazaar groceries,-1967.64
+2026-10-04,IndiGo flight,-11932.65
+2026-10-05,Car loan EMI,-8200.00
+2026-10-05,IRCTC train ticket,-2213.14
+2026-10-05,Ola ride,-288.70
+2026-10-05,IndiGo flight,-5777.88
+2026-10-06,Ola ride,-471.15
+2026-10-06,Flipkart order,-4881.26
+2026-10-07,Big Bazaar groceries,-1766.14
+2026-10-07,IndiGo flight,-8626.76
+2026-10-07,Zomato dinner,-709.58
+2026-10-08,Uber trip,-348.64
+2026-10-08,IRCTC train ticket,-2317.24
+2026-10-08,Amazon purchase,-2093.92
+2026-10-08,IndiGo flight,-8207.44
+2026-10-08,IndiGo flight,-5952.10
+2026-10-08,IRCTC train ticket,-2452.71
+2026-10-08,Amazon purchase,-4713.95
+2026-10-08,Zomato dinner,-1360.45
+2026-10-09,Amazon purchase,-1387.08
+2026-10-09,Uber trip,-472.55
+2026-10-10,Flipkart order,-2638.46
+2026-10-10,Uber trip,-555.60
+2026-10-10,Uber trip,-567.73
+2026-10-10,IRCTC train ticket,-866.56
+2026-10-10,Zomato dinner,-1404.09
+2026-10-10,ATM withdrawal,-2430.49
+2026-10-10,Swiggy order,-408.87
+2026-10-11,Flipkart order,-919.73
+2026-10-11,Myntra fashion,-2967.83
+2026-10-11,IRCTC train ticket,-1677.17
+2026-10-12,IRCTC train ticket,-2132.45
+2026-10-12,Swiggy order,-611.50
+2026-10-12,Zomato dinner,-314.70
+2026-10-12,Myntra fashion,-816.14
+2026-10-12,Flipkart order,-4903.08
+2026-10-13,Swiggy order,-430.84
+2026-10-15,Netflix subscription,-649.00
+2026-10-15,Swiggy order,-228.87
+2026-10-16,IRCTC train ticket,-1752.02
+2026-10-16,Swiggy order,-357.47
+2026-10-16,ATM withdrawal,-4631.16
+2026-10-16,ATM withdrawal,-4763.81
+2026-10-17,Swiggy order,-851.94
+2026-10-17,Flipkart order,-2150.08
+2026-10-17,Myntra fashion,-2231.59
+2026-10-18,Uber trip,-205.53
+2026-10-18,Zomato dinner,-993.00
+2026-10-18,Zomato dinner,-400.89
+2026-10-19,ATM withdrawal,-923.42
+2026-10-19,Myntra fashion,-1002.08
+2026-10-19,Uber trip,-93.13
+2026-10-19,Swiggy order,-526.52
+2026-10-20,IndiGo flight,-6248.52
+2026-10-20,Flipkart order,-3994.75
+2026-10-20,IRCTC train ticket,-771.51
+2026-10-21,ATM withdrawal,-4139.70
+2026-10-21,IRCTC train ticket,-2489.52
+2026-10-22,Electricity bill,-2210.53
+2026-10-22,Amazon purchase,-2614.90
+2026-10-22,ATM withdrawal,-2893.24
+2026-10-22,ATM withdrawal,-2689.20
+2026-10-23,Ola ride,-207.63
+2026-10-24,IRCTC train ticket,-723.70
+2026-10-24,Big Bazaar groceries,-2678.72
+2026-10-25,Zomato dinner,-416.11
+2026-10-25,Myntra fashion,-937.66
+2026-10-25,IndiGo flight,-7624.36
+2026-10-26,Amazon purchase,-1729.46
+2026-10-26,Myntra fashion,-1815.89
+2026-10-27,Ola ride,-407.19
+2026-11-01,Salary credit,85000.00
+2026-11-01,House rent,-22000.00
+2026-11-01,Big Bazaar groceries,-1177.42
+2026-11-01,Uber trip,-150.51
+2026-11-01,IndiGo flight,-9900.31
+2026-11-02,ATM withdrawal,-4900.83
+2026-11-02,Flipkart order,-1917.19
+2026-11-03,Home loan EMI,-12500.00
+2026-11-03,IRCTC train ticket,-1142.50
+2026-11-03,IndiGo flight,-7537.86
+2026-11-03,IRCTC train ticket,-2190.33
+2026-11-03,IRCTC train ticket,-819.34
+2026-11-03,Electricity bill,-1486.32
+2026-11-04,Uber trip,-152.39
+2026-11-04,Amazon purchase,-3843.52
+2026-11-04,IRCTC train ticket,-1441.62
+2026-11-05,Car loan EMI,-8200.00
+2026-11-05,Myntra fashion,-1891.52
+2026-11-05,Amazon purchase,-5775.65
+2026-11-06,IRCTC train ticket,-1027.12
+2026-11-06,IRCTC train ticket,-983.67
+2026-11-08,IndiGo flight,-4045.26
+2026-11-08,Uber trip,-263.16
+2026-11-08,Ola ride,-429.47
+2026-11-08,Big Bazaar groceries,-538.82
+2026-11-08,Uber trip,-550.02
+2026-11-09,Electricity bill,-1174.26
+2026-11-09,Ola ride,-434.46
+2026-11-09,Uber trip,-377.22
+2026-11-10,Ola ride,-142.50
+2026-11-10,Big Bazaar groceries,-2144.50
+2026-11-10,Uber trip,-470.10
+2026-11-10,Flipkart order,-4531.33
+2026-11-12,ATM withdrawal,-3051.75
+2026-11-12,ATM withdrawal,-3012.39
+2026-11-13,IndiGo flight,-11533.82
+2026-11-13,Swiggy order,-689.64
+2026-11-13,ATM withdrawal,-3937.40
+2026-11-13,IRCTC train ticket,-775.77
+2026-11-13,Myntra fashion,-1002.99
+2026-11-13,Uber trip,-134.07
+2026-11-14,Amazon purchase,-2834.47
+2026-11-14,Swiggy order,-208.30
+2026-11-14,Zomato dinner,-1093.19
+2026-11-15,Netflix subscription,-649.00
+2026-11-15,Amazon purchase,-4467.20
+2026-11-17,ATM withdrawal,-1312.17
+2026-11-17,ATM withdrawal,-543.52
+2026-11-18,Uber trip,-553.55
+2026-11-19,Flipkart order,-3637.07
+2026-11-19,Big Bazaar groceries,-1880.77
+2026-11-20,IndiGo flight,-5258.67
+2026-11-20,IndiGo flight,-6680.94
+2026-11-20,Zomato dinner,-652.51
+2026-11-21,Zomato dinner,-654.22
+2026-11-21,Big Bazaar groceries,-1976.26
+2026-11-22,Uber trip,-520.19
+2026-11-22,IndiGo flight,-9498.31
+2026-11-22,Zomato dinner,-1148.25
+2026-11-23,IndiGo flight,-5454.95
+2026-11-23,Electricity bill,-2301.01
+2026-11-23,Big Bazaar groceries,-2792.56
+2026-11-24,Zomato dinner,-1291.68
+2026-11-24,IRCTC train ticket,-797.84
+2026-11-24,Myntra fashion,-2897.75
+2026-11-24,Uber trip,-436.70
+2026-11-25,IRCTC train ticket,-504.84
+2026-11-25,Myntra fashion,-3327.54
+2026-11-25,Swiggy order,-231.04
+2026-11-25,Myntra fashion,-829.13
+2026-11-26,Zomato dinner,-824.85
+2026-11-26,Amazon purchase,-5550.56
+2026-11-27,IndiGo flight,-4678.13
+2026-11-27,Myntra fashion,-3335.94
+2026-11-27,Amazon purchase,-3912.81
+2026-11-27,Electricity bill,-1817.03
+2026-11-27,Uber trip,-113.61
+2026-11-27,Electricity bill,-2134.27
+2026-11-28,Ola ride,-292.73
+2026-11-28,Zomato dinner,-597.84
+2026-11-28,Ola ride,-353.78
+2026-11-28,Flipkart order,-3047.28
+2026-12-01,Salary credit,85000.00
+2026-12-01,House rent,-22000.00
+2026-12-01,Ola ride,-244.12
+2026-12-02,Myntra fashion,-1052.51
+2026-12-02,Amazon purchase,-4428.61
+2026-12-02,ATM withdrawal,-2247.83
+2026-12-02,Zomato dinner,-1271.29
+2026-12-03,Home loan EMI,-12500.00
+2026-12-03,Ola ride,-270.94
+2026-12-04,Zomato dinner,-1109.56
+2026-12-04,Zomato dinner,-995.27
+2026-12-04,Flipkart order,-4822.39
+2026-12-05,Car loan EMI,-8200.00
+2026-12-05,IRCTC train ticket,-466.86
+2026-12-05,ATM withdrawal,-3237.15
+2026-12-05,Zomato dinner,-1396.44
+2026-12-06,Zomato dinner,-633.99
+2026-12-06,Myntra fashion,-3922.64
+2026-12-06,Zomato dinner,-693.49
+2026-12-08,Amazon purchase,-2518.40
+2026-12-08,Big Bazaar groceries,-1691.44
+2026-12-09,Big Bazaar groceries,-1794.95
+2026-12-09,Swiggy order,-337.08
+2026-12-09,Swiggy order,-704.66
+2026-12-09,Electricity bill,-1699.91
+2026-12-09,Zomato dinner,-1216.51
+2026-12-09,Electricity bill,-2297.28
+2026-12-10,Zomato dinner,-1040.46
+2026-12-10,Electricity bill,-2423.53
+2026-12-10,Electricity bill,-1287.12
+2026-12-10,Big Bazaar groceries,-2235.45
+2026-12-10,Uber trip,-414.83
+2026-12-11,ATM withdrawal,-1748.31
+2026-12-11,IRCTC train ticket,-2119.74
+2026-12-11,Ola ride,-350.66
+2026-12-12,Uber trip,-277.45
+2026-12-12,IRCTC train ticket,-1360.89
+2026-12-13,Amazon purchase,-459.40
+2026-12-13,Big Bazaar groceries,-2647.13
+2026-12-13,Ola ride,-162.18
+2026-12-13,IndiGo flight,-3894.35
+2026-12-15,Netflix subscription,-649.00
+2026-12-15,Flipkart order,-3222.46
+2026-12-15,Electricity bill,-1020.78
+2026-12-15,IRCTC train ticket,-2007.70
+2026-12-16,Ola ride,-338.28
+2026-12-16,ATM withdrawal,-2183.18
+2026-12-16,Amazon purchase,-5459.62
+2026-12-17,IRCTC train ticket,-2399.31
+2026-12-17,Swiggy order,-325.18
+2026-12-17,IndiGo flight,-5080.81
+2026-12-17,IndiGo flight,-6929.53
+2026-12-18,ATM withdrawal,-3295.05
+2026-12-18,Flipkart order,-2131.67
+2026-12-18,Uber trip,-415.89
+2026-12-18,IndiGo flight,-11530.72
+2026-12-18,Zomato dinner,-1498.50
+2026-12-19,ATM withdrawal,-2746.94
+2026-12-20,IndiGo flight,-4474.28
+2026-12-21,Electricity bill,-1493.25
+2026-12-21,Electricity bill,-2043.59
+2026-12-21,Zomato dinner,-1467.45
+2026-12-21,Ola ride,-387.71
+2026-12-21,ATM withdrawal,-3950.82
+2026-12-21,IndiGo flight,-10408.80
+2026-12-21,Uber trip,-597.32
+2026-12-22,Swiggy order,-177.60
+2026-12-22,Big Bazaar groceries,-1380.56
+2026-12-22,IndiGo flight,-10684.65
+2026-12-23,IRCTC train ticket,-641.59
+2026-12-23,Zomato dinner,-253.58
+2026-12-23,Electricity bill,-1392.79
+2026-12-23,Electricity bill,-2010.86
+2026-12-24,ATM withdrawal,-4210.88
+2026-12-24,Swiggy order,-306.68
+2026-12-25,IRCTC train ticket,-756.15
+2026-12-25,Electricity bill,-2176.31
+2026-12-25,Uber trip,-210.20
+2026-12-25,Flipkart order,-1765.69
+2026-12-25,IndiGo flight,-8983.71
+2026-12-26,Zomato dinner,-425.55
+2026-12-26,ATM withdrawal,-1002.03
+2026-12-26,Big Bazaar groceries,-938.25
+2026-12-27,Amazon purchase,-4262.23
+2026-12-27,Myntra fashion,-2002.88
+2026-12-28,Electricity bill,-1119.58
+2026-12-28,ATM withdrawal,-3255.40
