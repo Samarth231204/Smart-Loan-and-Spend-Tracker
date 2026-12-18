@@ -6,7 +6,7 @@ A full-stack app to calculate loan EMIs, import bank-statement CSVs, auto-catego
 - [x] EMI calculator API (`POST /api/emi`) with month-by-month repayment schedule
 - [x] CSV transaction import into SQLite — invalid rows flagged with line number + reason; duplicates skipped
 - [x] AI categorisation (OpenRouter LLM, opt-in, redacted) with keyword-rule fallback
-- [ ] Monthly spend summary by category
+- [x] Monthly spend summary by category (`GET /api/transactions/summary`), paginated + month-filtered transaction list
 
 ## EMI Formula
 Reducing-balance method:
@@ -82,11 +82,11 @@ Requires Node.js 22.5+.
 ```bash
 cd server
 cp .env.example .env
-To enable AI categorisation, set `AI_CATEGORISATION=true` and `OPENROUTER_API_KEY` in `server/.env`. Without them, keyword rules are used and no data leaves the machine.s
 npm install
-npm run dev      
-npm test         
+npm run dev
+npm test
 ```
+To enable AI categorisation, set `AI_CATEGORISATION=true` and `OPENROUTER_API_KEY` in `server/.env`. Without them, keyword rules are used and no data leaves the machine.
 
 ## API Endpoints
 | Method | Path | Description |
@@ -95,6 +95,8 @@ npm test
 | POST | `/api/emi` | Calculate EMI, totals and repayment schedule |
 | POST | `/api/transactions/upload` | Upload a bank-statement CSV (multipart field `file`) |
 | GET | `/api/transactions` | List stored transactions (newest first) |
+| GET | `/api/transactions?month=&page=&limit=` | Paginated list, newest first (`limit` ≤ 100, default 20) |
+| GET | `/api/transactions/summary?month=` | Spend per month and category (income excluded) |
 
 All errors use one shape:
 ```json
@@ -132,6 +134,25 @@ Response `201`:
 { "imported": 10, "duplicates": 0, "invalid": [{ "line": 12, "reason": "Invalid date \"2026-02-30\" (use YYYY-MM-DD or DD/MM/YYYY)" }] }
 ```
 
+### `GET /api/transactions`
+| Query | Rule |
+|---|---|
+| `month` | optional, `YYYY-MM` |
+| `page` | integer ≥ 1, default 1 |
+| `limit` | integer 1–100, default 20 |
+
+```json
+{ "data": [{ "id": 7, "date": "2026-02-04", "description": "Swiggy order", "amount": -100.25, "category": "Food" }],
+  "pagination": { "page": 1, "limit": 20, "total": 7, "totalPages": 1 } }
+```
+
+### `GET /api/transactions/summary`
+Optional `month` (`YYYY-MM`). Only spend (negative amounts) is counted; amounts are positive rupees, months newest first, categories largest first.
+```json
+[{ "month": "2026-01", "total": 15700.25,
+   "categories": [{ "category": "Rent", "amount": 15000, "count": 1 }, { "category": "Food", "amount": 700.25, "count": 2 }] }]
+```
+
 **Sample data**
 - `sample-data/statement.csv` — 15 rows, incl. 5 deliberately invalid (to demo row flagging)
 - `sample-data/statement-1000.csv` — 1,000 realistic rows, generated reproducibly with `npm run sample` (seeded)
@@ -154,6 +175,7 @@ cd server && npm test
 | `tests/transactionRoutes.test.js` | Integration | Upload → import + list, re-upload is idempotent, non-CSV / no file → 400, >1 MB → 413, 1,000-row import in one request |
 | `tests/redact.test.js` | Unit | Masks UPI IDs, emails, phone, card, account and PAN numbers; leaves merchant names and short numbers intact |
 | `tests/categoriser.test.js` | Unit (mocked `fetch`) | AI off or no key → no API call; unique descriptions sent once; personal data absent from request body; fenced/any-case JSON accepted; invalid category → rules; network/HTTP/no-JSON failures → rules; batching of 50 |
+| `tests/transactionQueries.test.js` | Integration | Default + custom pagination, empty page past the end, month filter, 6 invalid query values → 400 with field, unknown params rejected; summary totals exact to the paisa, income excluded, month filter, empty month |
 
 ## Design Decisions
 - **Layered architecture** (routes → controllers → services): business logic has no HTTP code, so it is unit-testable in isolation.
@@ -179,6 +201,10 @@ cd server && npm test
 - **No SDK:** OpenRouter's OpenAI-compatible API is called with native `fetch`.
 - **LLM output treated as untrusted input:** parsed defensively and validated against an allow-list.
 - **Tests never hit the network:** `fetch` and env vars are stubbed with Vitest.
+- **Aggregation in SQL:** `GROUP BY month, category` returns a handful of rows instead of every transaction; sums stay in integer paise until the response.
+- **Spend = debits only:** income (positive amounts) is excluded from the summary.
+- **Bounded pagination:** `limit` capped at 100 so no request can load the whole table; stable `ORDER BY date, id` so rows don't shift between pages.
+- **Optional filters in one prepared statement:** `(:month IS NULL OR …)` avoids building SQL strings dynamically.
 
 ## Future Improvements
 - Support separate debit/credit columns used by some banks
@@ -187,3 +213,5 @@ cd server && npm test
 - Cache categories per description in the DB so repeat uploads skip the LLM
 - Let users correct a category and use corrections as few-shot examples in the prompt
 - Expose categorisation as an MCP tool if other AI agents need to use it
+- Use a date-range filter (`date >= … AND date < …`) so month queries use the index at millions of rows
+- Cursor-based pagination for very large or frequently changing datasets

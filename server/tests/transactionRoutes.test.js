@@ -20,15 +20,15 @@ describe('Transactions API', () => {
     expect(res.body.invalid).toEqual([{ line: 4, reason: expect.any(String) }]);
 
     const list = await request(app).get('/api/transactions');
-    expect(list.body).toHaveLength(2);
-    expect(list.body[0]).toMatchObject({ date: '2026-01-06', description: 'Rent', amount: -15000, category: 'Rent' });
-  });
+    expect(list.body.data).toHaveLength(2);
+    expect(list.body.data[0]).toMatchObject({ date: '2026-01-06', description: 'Rent', amount: -15000, category: 'Rent' });
+    });
 
   it('does not store the same transaction twice across uploads', async () => {
     await upload(CSV);
     const res = await upload(CSV);
     expect(res.body).toMatchObject({ imported: 0, duplicates: 2 });
-    expect((await request(app).get('/api/transactions')).body).toHaveLength(2);
+    expect((await request(app).get('/api/transactions')).body.pagination.total).toBe(2);
   });
 
   it('rejects a non-CSV file', async () => {
