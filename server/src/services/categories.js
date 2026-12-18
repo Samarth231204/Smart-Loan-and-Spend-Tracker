@@ -1,0 +1,1 @@
+export const CATEGORIES = ['Food', 'Rent', 'EMI', 'Shopping', 'Travel', 'Other'];
