@@ -3,10 +3,30 @@
 A full-stack app to calculate loan EMIs, import bank-statement CSVs, auto-categorise transactions, and view monthly spend by category.
 
 ## Features
-- [ ] EMI calculator with month-by-month repayment schedule
+- [x] EMI calculator logic with month-by-month repayment schedule _
 - [ ] CSV transaction import (invalid rows flagged, not dropped silently)
 - [ ] AI categorisation (LLM with rule-based fallback)
 - [ ] Monthly spend summary by category
+
+## EMI Formula
+Reducing-balance method:
+
+EMI = P × r × (1 + r)^n / ((1 + r)^n − 1)
+
+| Symbol | Meaning |
+|---|---|
+| P | Loan amount (principal) |
+| r | Monthly interest rate = annual rate ÷ 12 ÷ 100 |
+| n | Tenure in months |
+
+Each month: **interest = remaining balance × r**, **principal = EMI − interest**, **balance −= principal**.
+
+**Example:** ₹1,00,000 at 10% for 12 months → EMI ₹8,791.59, total interest ₹5,499.05.
+
+**Edge cases handled**
+- **0% interest:** formula becomes 0/0, so EMI = P / n.
+- **Floating-point drift:** all money maths uses integer paise; converted to rupees only for output.
+- **Rounding leftovers:** the final instalment pays the exact remaining balance, so the schedule always ends at ₹0.
 
 ## Tech Stack
 | Layer | Choice | Why |
@@ -61,6 +81,7 @@ cd server && npm test
 |---|---|---|
 | `tests/app.test.js` | Integration | Health check, 404 shape, malformed JSON → 400, security headers set |
 | `tests/errorHandler.test.js` | Unit | AppError status passthrough, Zod → field-level 400, unknown errors hidden behind 500 |
+| `tests/emiService.test.js` | Unit | Known EMI value, 0% interest, 1-month tenure, 6 invalid inputs, schedule ends at 0, principal sums exactly to loan (240-month loan), rounding absorbed by last instalment, interest/principal trend, totals |
 
 ## Design Decisions
 - **Layered architecture** (routes → controllers → services): business logic has no HTTP code, so it is unit-testable in isolation.
@@ -68,3 +89,5 @@ cd server && npm test
 - **Express 5:** rejected promises in async handlers are forwarded to the error middleware automatically — no try/catch boilerplate per route.
 - **`app.js` / `server.js` split:** tests import the app without binding a port.
 - **Security middleware:** Helmet headers, CORS restricted to the client origin, 100 KB JSON body limit, rate limiting on `/api`.
+- **Money in integer paise:** avoids JavaScript floating-point errors in long schedules; tests verify a 240-month loan's principal sums exactly to the amount borrowed.
+- **Test-driven EMI service:** tests were written first (see commit history), then the implementation.
