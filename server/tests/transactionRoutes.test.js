@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach } from 'vitest';
+import { describe, it, expect, beforeEach, vi } from 'vitest';
 import request from 'supertest';
 import { app } from '../src/app.js';
 import { db } from '../src/db/index.js';
@@ -8,17 +8,20 @@ const upload = (content, filename = 'statement.csv') =>
   request(app).post('/api/transactions/upload').attach('file', Buffer.from(content), filename);
 
 describe('Transactions API', () => {
-  beforeEach(() => db.exec('DELETE FROM transactions'));
+  beforeEach(() => {
+        vi.stubEnv('AI_CATEGORISATION', 'false'); 
+        db.exec('DELETE FROM transactions');
+   });
 
   it('imports valid rows, reports invalid ones, and lists them', async () => {
     const res = await upload(CSV);
     expect(res.status).toBe(201);
-    expect(res.body).toMatchObject({ imported: 2, duplicates: 0 });
+    expect(res.body).toMatchObject({ imported: 2, duplicates: 0, categorisedBy: { ai: 0, rules: 2 } });
     expect(res.body.invalid).toEqual([{ line: 4, reason: expect.any(String) }]);
 
     const list = await request(app).get('/api/transactions');
     expect(list.body).toHaveLength(2);
-    expect(list.body[0]).toMatchObject({ date: '2026-01-06', description: 'Rent', amount: -15000 });
+    expect(list.body[0]).toMatchObject({ date: '2026-01-06', description: 'Rent', amount: -15000, category: 'Rent' });
   });
 
   it('does not store the same transaction twice across uploads', async () => {
