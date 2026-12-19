@@ -13,7 +13,7 @@
 
 * { box-sizing: border-box; }
 body { margin: 0; }
-header { background: var(--card); border-bottom: 1px solid var(--border); padding: 1rem 2rem; }
+.app-header { background: var(--card); border-bottom: 1px solid var(--border); padding: 1rem 2rem; }
 h1 { margin: 0; font-size: 1.25rem; }
 h2 { margin: 0 0 1rem; font-size: 1.1rem; }
 main { max-width: 960px; margin: 2rem auto; padding: 0 1rem; display: grid; gap: 1.5rem; }
@@ -37,3 +37,27 @@ table { width: 100%; border-collapse: collapse; font-size: 0.9rem; font-variant-
 th, td { padding: 0.5rem 0.75rem; text-align: right; border-bottom: 1px solid var(--border); }
 th:first-child, td:first-child { text-align: left; }
 th { position: sticky; top: 0; background: var(--card); color: var(--muted); font-weight: 600; }
+
+.muted { color: var(--muted); }
+th.text, td.text { text-align: left; }
+.debit { color: var(--danger); }
+.credit { color: #15803d; }
+.badge { background: #eef2ff; color: #3730a3; border-radius: 999px; padding: 0.1rem 0.6rem; font-size: 0.8rem; }
+
+.upload-result { margin-top: 1rem; font-size: 0.9rem; }
+.invalid-rows { margin: 0.5rem 0 0; padding-left: 1.25rem; color: var(--danger); font-size: 0.85rem; }
+
+.filter-bar { display: flex; gap: 1rem; align-items: end; }
+button.link { background: none; color: var(--accent); padding: 0.5rem 0; }
+
+.pager { display: flex; justify-content: space-between; align-items: center; margin-top: 1rem; font-size: 0.9rem; color: var(--muted); }
+
+.month + .month { margin-top: 1.5rem; }
+.month-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.5rem; }
+.month-header h3 { margin: 0; font-size: 1rem; }
+.bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4rem; }
+.bars li { display: grid; grid-template-columns: 90px 1fr 170px; gap: 0.75rem; align-items: center; font-size: 0.9rem; }
+.bar-track { background: var(--bg); border-radius: 999px; height: 10px; overflow: hidden; }
+.bar { display: block; height: 100%; background: var(--accent); border-radius: 999px; }
+.bar-value { text-align: right; font-variant-numeric: tabular-nums; }
+.bar-value small { color: var(--muted); }

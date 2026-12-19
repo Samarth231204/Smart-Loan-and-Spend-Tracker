@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { formatINR } from './format.js';
+import { formatINR, formatMonth } from './format.js';
 
 describe('formatINR', () => {
   it.each([
@@ -9,5 +9,14 @@ describe('formatINR', () => {
     [-450.5, '-₹450.50'],
   ])('formats %d as %s', (amount, expected) => {
     expect(formatINR(amount)).toBe(expected);
+  });
+});
+
+describe('formatMonth', () => {
+  it.each([
+    ['2026-01', 'January 2026'],
+    ['2026-12', 'December 2026'],
+  ])('formats %s as %s', (input, expected) => {
+    expect(formatMonth(input)).toBe(expected);
   });
 });

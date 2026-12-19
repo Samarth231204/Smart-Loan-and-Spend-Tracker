@@ -8,6 +8,7 @@ A full-stack app to calculate loan EMIs, import bank-statement CSVs, auto-catego
 - [x] AI categorisation (OpenRouter LLM, opt-in, redacted) with keyword-rule fallback
 - [x] Monthly spend summary by category (`GET /api/transactions/summary`), paginated + month-filtered transaction list
 - [x] React UI: EMI calculator with repayment schedule (field-level server validation errors)
+- [x] React UI: CSV upload with import report, paginated transactions table, month filter, monthly spend bars by category
 
 ## EMI Formula
 Reducing-balance method:
@@ -79,6 +80,7 @@ server/
   tests/
 client/
   src/
+    hooks/        useApi — data fetching with race-condition protection
     api/          Single API client (fetch wrapper → ApiError)
     components/   UI components (+ co-located tests)
     utils/        Formatting helpers (INR)
@@ -198,6 +200,11 @@ cd server && npm test
 | `src/utils/format.test.js` | Indian digit grouping (₹1,23,456.50), zero, negatives |
 | `src/api/client.test.js` | Correct URL/method/body; server error → `ApiError` with field details; non-JSON error; server unreachable |
 | `src/components/EmiCalculator.test.jsx` | Sends numbers, renders EMI/totals/schedule; server field error shown under the right input; general error shown, no table |
+| `src/utils/format.test.js` | Indian digit grouping, zero, negatives; month names (time-zone safe) |
+| `src/api/client.test.js` | EMI POST body; multipart upload under `file`; query strings omit empty values; error mapping (field details, non-JSON, unreachable) |
+| `src/components/UploadForm.test.jsx` | Disabled until a file is chosen; shows import report + invalid rows and notifies parent; shows server error |
+| `src/components/TransactionsTable.test.jsx` | Rows with formatted amounts; next page request + disabled buttons at the ends; empty state; error state |
+| `src/components/MonthlySummary.test.jsx` | Month heading + total; bar widths = share of month's spend; refetch after upload; empty state |
 
 ## Design Decisions
 - **Layered architecture** (routes → controllers → services): business logic has no HTTP code, so it is unit-testable in isolation.
@@ -231,6 +238,10 @@ cd server && npm test
 - **One API client module:** components never call `fetch` directly; every failure (network, HTTP error, non-JSON) becomes an `ApiError`.
 - **Server is the single source of validation rules:** the UI shows the server's field-level messages instead of duplicating the rules.
 - **No UI/chart library:** plain CSS keeps the bundle small and the code easy to follow.
+- **`useApi` hook:** one place for fetch/loading/error logic; stale responses are ignored so fast filter or page changes can't show the wrong data.
+- **State lifted to `App`:** month filter and an upload `version` counter are shared; a changed `key` resets the table to page 1.
+- **Server-side pagination and aggregation:** the browser holds 20 rows and pre-computed totals, never the whole table.
+- **Untrusted text rendered safely:** descriptions from uploaded files are rendered through JSX (auto-escaped), never as HTML.
 
 ## Future Improvements
 - Support separate debit/credit columns used by some banks

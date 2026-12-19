@@ -18,5 +18,20 @@ export class ApiError extends Error {
     return body;
   }
   
+  const toQuery = (params) => {
+    const query = new URLSearchParams(Object.entries(params).filter(([, value]) => value !== '' && value != null));
+    return query.size ? `?${query}` : '';
+  };
+  
   export const calculateEmi = (input) =>
     request('/emi', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(input) });
+  
+  export function uploadStatement(file) {
+    const form = new FormData();
+    form.append('file', file);
+    return request('/transactions/upload', { method: 'POST', body: form });
+  }
+  
+  export const getTransactions = ({ month, page, limit }) => request(`/transactions${toQuery({ month, page, limit })}`);
+  
+  export const getSummary = (month) => request(`/transactions/summary${toQuery({ month })}`);
