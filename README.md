@@ -7,6 +7,7 @@ A full-stack app to calculate loan EMIs, import bank-statement CSVs, auto-catego
 - [x] CSV transaction import into SQLite — invalid rows flagged with line number + reason; duplicates skipped
 - [x] AI categorisation (OpenRouter LLM, opt-in, redacted) with keyword-rule fallback
 - [x] Monthly spend summary by category (`GET /api/transactions/summary`), paginated + month-filtered transaction list
+- [x] React UI: EMI calculator with repayment schedule (field-level server validation errors)
 
 ## EMI Formula
 Reducing-balance method:
@@ -62,6 +63,8 @@ Model: `nvidia/nemotron-3.5-lightning` via OpenRouter (change with `OPENROUTER_M
 | Tests | Vitest + Supertest | Native ES module support, Jest-compatible API |
 | AI | OpenRouter → `nvidia/nemotron-3.5-lightning` | Fast, low-cost model; 
 Rule-based fallback if no key or on failure |
+| Frontend | React 19 + Vite (dev proxy to the API) |
+| Frontend tests | Vitest + Testing Library + jsdom |
 
 ## Project Structure
 ```
@@ -74,7 +77,12 @@ server/
     db/           SQLite connection + schema
     utils/        Shared helpers (AppError)
   tests/
-client/           React app 
+client/
+  src/
+    api/          Single API client (fetch wrapper → ApiError)
+    components/   UI components (+ co-located tests)
+    utils/        Formatting helpers (INR)
+    test/         Test setup 
 ```
 
 ## Setup
@@ -84,6 +92,13 @@ cd server
 cp .env.example .env
 npm install
 npm run dev
+npm test
+```
+In a second terminal:
+```bash
+cd client
+npm install
+npm run dev      # http://localhost:5173 (proxies /api → localhost:4000)
 npm test
 ```
 To enable AI categorisation, set `AI_CATEGORISATION=true` and `OPENROUTER_API_KEY` in `server/.env`. Without them, keyword rules are used and no data leaves the machine.
@@ -177,6 +192,13 @@ cd server && npm test
 | `tests/categoriser.test.js` | Unit (mocked `fetch`) | AI off or no key → no API call; unique descriptions sent once; personal data absent from request body; fenced/any-case JSON accepted; invalid category → rules; network/HTTP/no-JSON failures → rules; batching of 50 |
 | `tests/transactionQueries.test.js` | Integration | Default + custom pagination, empty page past the end, month filter, 6 invalid query values → 400 with field, unknown params rejected; summary totals exact to the paisa, income excluded, month filter, empty month |
 
+**Client** (`cd client && npm test`)
+| File | What it proves |
+|---|---|
+| `src/utils/format.test.js` | Indian digit grouping (₹1,23,456.50), zero, negatives |
+| `src/api/client.test.js` | Correct URL/method/body; server error → `ApiError` with field details; non-JSON error; server unreachable |
+| `src/components/EmiCalculator.test.jsx` | Sends numbers, renders EMI/totals/schedule; server field error shown under the right input; general error shown, no table |
+
 ## Design Decisions
 - **Layered architecture** (routes → controllers → services): business logic has no HTTP code, so it is unit-testable in isolation.
 - **Centralised error handling:** `AppError` marks safe, client-facing errors; anything else is treated as a bug, logged server-side, and returned as a generic 500 so internals never leak.
@@ -205,6 +227,10 @@ cd server && npm test
 - **Spend = debits only:** income (positive amounts) is excluded from the summary.
 - **Bounded pagination:** `limit` capped at 100 so no request can load the whole table; stable `ORDER BY date, id` so rows don't shift between pages.
 - **Optional filters in one prepared statement:** `(:month IS NULL OR …)` avoids building SQL strings dynamically.
+- **Vite dev proxy:** the client calls relative `/api` URLs, so there is no CORS in development and no hard-coded server URL.
+- **One API client module:** components never call `fetch` directly; every failure (network, HTTP error, non-JSON) becomes an `ApiError`.
+- **Server is the single source of validation rules:** the UI shows the server's field-level messages instead of duplicating the rules.
+- **No UI/chart library:** plain CSS keeps the bundle small and the code easy to follow.
 
 ## Future Improvements
 - Support separate debit/credit columns used by some banks
