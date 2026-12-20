@@ -372,7 +372,7 @@ Try it: `curl -F "file=@sample-data/statement-1000.csv" localhost:4000/api/trans
 **Volume:** a 1,000-row statement (~40 KB) imports in ~80 ms because all inserts run in a single transaction with a prepared statement.
 
 ## Testing
-**150 tests:** server 122 (82 unit + 40 integration), client 28.
+**151 tests:** server 123 (83 unit + 40 integration), client 28.
 
 ```bash
 cd server && npm test                 # all server tests
@@ -391,7 +391,7 @@ cd client && npm test
 | `unit/emiService.test.js` | 26 | Textbook EMI value; 0% (no divide-by-zero); tiny 0.01% rate; ₹100 micro-loan → ₹3.00; 120% → ₹1,467.63; 1-month tenure; smallest loan; 6 invalid inputs; schedule ends at ₹0; principal sums exactly to the loan; rounding within 1 paisa; interest ↓ / principal ↑; **no balloon at 50% × 600 months; no ₹0 rows when the EMI rounds up**; totals always consistent |
 | `unit/csvParser.test.js` | 26 | ISO + DD/MM dates (impossible dates rejected); paise conversion; header/BOM tolerance; real line numbers even after blank lines; strict amounts (accounting negatives, ₹, >2 decimals, `1e3`/hex); case-insensitive in-file duplicates; missing columns, malformed CSV, empty / header-only file |
 | `unit/categoriser.test.js` | 10 | AI off or no key → no API call; each unique description sent once; personal data absent from the request; fenced/any-case JSON accepted; category outside the allowed list → rules; network/HTTP/no-JSON failures → rules; batches of 50 |
-| `unit/ruleCategoriser.test.js` | 10 | Keyword categories; whole words only ("current" ≠ "rent"); EMI checked before Shopping |
+| `unit/ruleCategoriser.test.js` | 11 | Keyword categories; whole words only ("current" ≠ "rent"); EMI checked before Shopping; every rule category comes from the central list in `categories.js` |
 | `unit/redact.test.js` | 7 | Masks UPI IDs, emails, phone, card, account and PAN numbers; leaves merchant names and short numbers intact |
 | `unit/errorHandler.test.js` | 3 | AppError status passthrough; Zod → field-level 400; unknown errors hidden behind a generic 500 |
 
@@ -449,6 +449,28 @@ cd client && npm test
 - **State lifted to `App`:** month filter and an upload `version` counter are shared; a changed `key` resets the table to page 1.
 - **Server-side pagination and aggregation:** the browser holds 20 rows and pre-computed totals, never the whole table.
 - **Untrusted text rendered safely:** descriptions from uploaded files are rendered through JSX (auto-escaped), never as HTML.
+
+## AI Usage Disclosure
+I used **Claude (Claude Code)** as a pair programmer and tutor throughout. This section is separate from the app's own use of an LLM for categorisation (see [AI Categorisation](#ai-categorisation)).
+
+**What Claude helped with**
+- Planning the phases and the layered architecture, and explaining concepts as I built each part (Express 5 middleware, Zod, multer, `node:sqlite`, React hooks, Vitest).
+- Proposing code file by file. In the main build phases I typed the code myself from these suggestions; for later fixes and documentation, Claude applied changes directly and I reviewed the diffs before committing.
+- Designing tests and edge cases, including the TDD tests for the EMI service.
+- Reviewing for bugs. It found, and wrote failing tests for, two EMI schedule bugs at extreme inputs (a balloon last payment, trailing ₹0 rows) and several CSV parser gaps (silent rounding, `1e3`/hex amounts, shifted line numbers, empty files).
+- Drafting this README, the flow diagrams and the demo-video script.
+
+**What I decided myself**
+- The scope: no authentication; the four required features plus pagination and month filtering.
+- The AI setup: OpenRouter with `nvidia/nemotron-3.5-lightning`, AI **opt-in**, PII redaction before sending, and a rule-based fallback. I declined zero-retention routing, and chose regex redaction over Microsoft Presidio (Python-only, overkill for bank descriptions).
+- The EMI business limits (₹100 – ₹100 crore, up to 200% p.a. to cover extreme-interest loans) and a 1,000-row sample dataset for volume testing.
+- Keeping code minimal, splitting server tests into unit and integration suites, and the conventional, phase-by-phase commit history.
+
+**How I verified it**
+- Every change runs through the automated suite (151 tests); bug fixes were written as failing tests first.
+- I tested every feature by hand in the browser (UI, DevTools Network/Console) and with `curl`, including the edge cases listed in this README.
+- I went through the codebase file by file to make sure I understand and can explain each design decision.
+- The API key lives only in `server/.env` (git-ignored) and was never shared with the assistant; tests never call the real API.
 
 ## Future Improvements
 - Support separate debit/credit columns used by some banks
