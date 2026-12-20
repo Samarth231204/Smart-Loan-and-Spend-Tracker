@@ -204,14 +204,21 @@ EMI = P × r × (1 + r)^n / ((1 + r)^n − 1)
 | r | Monthly interest rate = annual rate ÷ 12 ÷ 100 |
 | n | Tenure in months |
 
-Each month: **interest = remaining balance × r**, **principal = EMI − interest**, **balance −= principal**.
+Each month: **interest = remaining balance × r**, and the balance moves to the **exact amortised balance** for that month, rounded to paise:
 
-**Example:** ₹1,00,000 at 10% for 12 months → EMI ₹8,791.59, total interest ₹5,499.05.
+Bₖ = P × ((1 + r)^n − (1 + r)^k) / ((1 + r)^n − 1)   (0% → P × (n − k) / n)
+
+**principal = previous balance − Bₖ**. Every instalment is within 1 paisa of the EMI and the schedule ends at exactly ₹0.
+
+**Examples:** ₹1,00,000 at 10% for 12 months → EMI ₹8,791.59, total interest ₹5,499.06 · ₹100 at 5% for 36 months → ₹3.00 · ₹10,000 at 120% for 12 months → ₹1,467.63.
 
 **Edge cases handled**
 - **0% interest:** formula becomes 0/0, so EMI = P / n.
 - **Floating-point drift:** all money maths uses integer paise; converted to rupees only for output.
-- **Rounding leftovers:** the final instalment pays the exact remaining balance, so the schedule always ends at ₹0.
+- **Rounding:** spread across the schedule (each row within ±1 paisa of the EMI); the schedule always ends at exactly ₹0.
+- **High rate × long tenure** (e.g. 50% for 600 months): the EMI is almost pure interest. Subtracting a rounded EMI made the principal part round to 0 paise and pushed the whole loan into a balloon last payment. Fixed by following the exact amortised balance each month.
+- **EMI rounded up × many months** (e.g. ₹1,000 at 0% for 600 months): the loan was paid off early, leaving ₹0 rows. Fixed the same way.
+- **Limits:** ₹100 – ₹100 crore, 0 – 200%, 1 – 600 whole months (Zod schema); the service also guards against non-finite or non-positive inputs.
 
 ## AI Categorisation
 Each transaction gets one of: **Food, Rent, EMI, Shopping, Travel, Other**.
@@ -259,8 +266,11 @@ server/
     services/     Business logic (pure, unit-testable)
     middleware/   Error handling, validation
     db/           SQLite connection + schema
+    schemas/      Zod request schemas
     utils/        Shared helpers (AppError)
   tests/
+    unit/         One function at a time (mocked LLM)
+    integration/  Real HTTP through the app into in-memory SQLite
 client/
   src/
     hooks/        useApi — data fetching with race-condition protection
@@ -362,32 +372,46 @@ Try it: `curl -F "file=@sample-data/statement-1000.csv" localhost:4000/api/trans
 **Volume:** a 1,000-row statement (~40 KB) imports in ~80 ms because all inserts run in a single transaction with a prepared statement.
 
 ## Testing
-```bash
-cd server && npm test
-```
-| File | Type | What it proves |
-|---|---|---|
-| `tests/app.test.js` | Integration | Health check, 404 shape, malformed JSON → 400, security headers set |
-| `tests/errorHandler.test.js` | Unit | AppError status passthrough, Zod → field-level 400, unknown errors hidden behind 500 |
-| `tests/emiService.test.js` | Unit | Known EMI value, 0% interest, 1-month tenure, 6 invalid inputs, schedule ends at 0, principal sums exactly to loan (240-month loan), rounding absorbed by last instalment, interest/principal trend, totals |
-| `tests/emiRoutes.test.js` | Integration | Valid request → full plan, 0% via API, missing/string/out-of-range/fractional fields → 400 with field name, unknown fields and empty body rejected |
-| `tests/csvParser.test.js` | Unit | ISO + DD/MM dates, paise conversion, header/BOM tolerance, invalid-row cases with real line numbers (even after blank lines), strict amounts (accounting negatives, ₹, >2 decimals, `1e3`/hex), case-insensitive in-file duplicates, missing columns, malformed CSV, empty / header-only file |
-| `tests/transactionRoutes.test.js` | Integration | Upload → import + list, re-upload is idempotent (also across case differences), header-only / non-CSV / no file → 400, >1 MB → 413, 1,000-row import in one request |
-| `tests/redact.test.js` | Unit | Masks UPI IDs, emails, phone, card, account and PAN numbers; leaves merchant names and short numbers intact |
-| `tests/categoriser.test.js` | Unit (mocked `fetch`) | AI off or no key → no API call; unique descriptions sent once; personal data absent from request body; fenced/any-case JSON accepted; invalid category → rules; network/HTTP/no-JSON failures → rules; batching of 50 |
-| `tests/transactionQueries.test.js` | Integration | Default + custom pagination, empty page past the end, month filter, 6 invalid query values → 400 with field, unknown params rejected; summary totals exact to the paisa, income excluded, month filter, empty month |
+**150 tests:** server 122 (82 unit + 40 integration), client 28.
 
-**Client** (`cd client && npm test`)
+```bash
+cd server && npm test                 # all server tests
+cd server && npm run test:unit        # unit only
+cd server && npm run test:integration # integration only
+cd client && npm test
+```
+
+- **Unit** (`server/tests/unit/`): one function at a time, no HTTP or database; the LLM `fetch` is mocked.
+- **Integration** (`server/tests/integration/`): real HTTP requests through the whole Express app (Supertest) into an in-memory SQLite database.
+- The EMI service was built **test-first**: failing tests committed first (`d79c71d`), then the implementation (`65bfbff`).
+
+**Server: unit**
+| File | Tests | What it proves |
+|---|---|---|
+| `unit/emiService.test.js` | 26 | Textbook EMI value; 0% (no divide-by-zero); tiny 0.01% rate; ₹100 micro-loan → ₹3.00; 120% → ₹1,467.63; 1-month tenure; smallest loan; 6 invalid inputs; schedule ends at ₹0; principal sums exactly to the loan; rounding within 1 paisa; interest ↓ / principal ↑; **no balloon at 50% × 600 months; no ₹0 rows when the EMI rounds up**; totals always consistent |
+| `unit/csvParser.test.js` | 26 | ISO + DD/MM dates (impossible dates rejected); paise conversion; header/BOM tolerance; real line numbers even after blank lines; strict amounts (accounting negatives, ₹, >2 decimals, `1e3`/hex); case-insensitive in-file duplicates; missing columns, malformed CSV, empty / header-only file |
+| `unit/categoriser.test.js` | 10 | AI off or no key → no API call; each unique description sent once; personal data absent from the request; fenced/any-case JSON accepted; category outside the allowed list → rules; network/HTTP/no-JSON failures → rules; batches of 50 |
+| `unit/ruleCategoriser.test.js` | 10 | Keyword categories; whole words only ("current" ≠ "rent"); EMI checked before Shopping |
+| `unit/redact.test.js` | 7 | Masks UPI IDs, emails, phone, card, account and PAN numbers; leaves merchant names and short numbers intact |
+| `unit/errorHandler.test.js` | 3 | AppError status passthrough; Zod → field-level 400; unknown errors hidden behind a generic 500 |
+
+**Server: integration**
+| File | Tests | What it proves |
+|---|---|---|
+| `integration/app.test.js` | 4 | Health check; 404 shape; malformed JSON → 400; security headers set |
+| `integration/emiRoutes.test.js` | 13 | Valid request → full plan; 0%; exact min/max limits accepted; missing / string / out-of-range / fractional fields → 400 with the field name; unknown fields and empty body rejected |
+| `integration/transactionRoutes.test.js` | 8 | Upload → import + list; re-upload idempotent (also across case differences); header-only / non-CSV / no file → 400; >1 MB → 413; 1,000-row import in one request |
+| `integration/transactionQueries.test.js` | 15 | Default + custom pagination; empty page past the end; month filter; invalid query values → 400 with the field; unknown params rejected; summary totals exact to the paisa, income excluded, month filter, empty month |
+
+**Client** (component tests with the API mocked)
 | File | What it proves |
 |---|---|
-| `src/utils/format.test.js` | Indian digit grouping (₹1,23,456.50), zero, negatives |
-| `src/api/client.test.js` | Correct URL/method/body; server error → `ApiError` with field details; non-JSON error; server unreachable |
-| `src/components/EmiCalculator.test.jsx` | Sends numbers, renders EMI/totals/schedule; server field error shown under the right input; general error shown, no table |
-| `src/utils/format.test.js` | Indian digit grouping, zero, negatives; month names (time-zone safe) |
+| `src/utils/format.test.js` | Indian digit grouping (₹1,23,456.50), zero, negatives; month names (time-zone safe) |
 | `src/api/client.test.js` | EMI POST body; multipart upload under `file`; query strings omit empty values; error mapping (field details, non-JSON, unreachable) |
-| `src/components/UploadForm.test.jsx` | Disabled until a file is chosen; shows import report + invalid rows and notifies parent; shows server error |
-| `src/components/TransactionsTable.test.jsx` | Rows with formatted amounts; next page request + disabled buttons at the ends; empty state; error state |
-| `src/components/MonthlySummary.test.jsx` | Month heading + total; bar widths = share of month's spend; refetch after upload; empty state |
+| `src/components/EmiCalculator.test.jsx` | Sends numbers; renders EMI, totals and schedule; server field error under the right input; general error shown, no table |
+| `src/components/UploadForm.test.jsx` | Disabled until a file is chosen; shows the import report + invalid rows and notifies the parent; shows server errors |
+| `src/components/TransactionsTable.test.jsx` | Rows with formatted amounts; next-page request + disabled buttons at the ends; empty and error states |
+| `src/components/MonthlySummary.test.jsx` | Month heading + total; bar widths = share of the month's spend; refetch after upload; empty state |
 
 ## Design Decisions
 - **Layered architecture** (routes → controllers → services): business logic has no HTTP code, so it is unit-testable in isolation.
