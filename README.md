@@ -18,13 +18,13 @@ Diagrams render on GitHub (Mermaid).
 Every UI component calls one fetch layer (`api/client.js`); in development the Vite proxy forwards `/api` to Express.
 
 ```mermaid
-%%{init: {"theme":"base","themeVariables":{"fontSize":"14px","lineColor":"#64748B","clusterBkg":"#F8FAFC","clusterBorder":"#CBD5E1"},"flowchart":{"curve":"stepAfter","nodeSpacing":30,"rankSpacing":50,"padding":12}}}%%
+%%{init: {"theme":"base","themeVariables":{"fontSize":"14px","lineColor":"#94A3B8","primaryColor":"#1E293B","primaryTextColor":"#E2E8F0","primaryBorderColor":"#64748B","clusterBkg":"#0F172A","clusterBorder":"#334155","titleColor":"#E2E8F0","edgeLabelBackground":"#1E293B","textColor":"#E2E8F0"},"flowchart":{"curve":"stepAfter","nodeSpacing":30,"rankSpacing":50,"padding":12}}}%%
 flowchart LR
-  classDef client fill:#E0F2FE,stroke:#0284C7,color:#0C4A6E
-  classDef api fill:#EEF2FF,stroke:#4F46E5,color:#1E1B4B
-  classDef data fill:#DCFCE7,stroke:#16A34A,color:#14532D
-  classDef ext fill:#FEF3C7,stroke:#D97706,color:#78350F
-  classDef err fill:#FEE2E2,stroke:#DC2626,color:#7F1D1D
+  classDef client fill:#0B2537,stroke:#38BDF8,color:#E0F2FE
+  classDef api fill:#1E1B4B,stroke:#818CF8,color:#EEF2FF
+  classDef data fill:#052E16,stroke:#4ADE80,color:#DCFCE7
+  classDef ext fill:#3A2304,stroke:#FBBF24,color:#FEF3C7
+  classDef err fill:#3B0A0A,stroke:#F87171,color:#FEE2E2
 
   subgraph FE["Frontend · React 19"]
     direction TB
@@ -62,11 +62,11 @@ flowchart LR
 Global middleware → feature routes → validation → controller → service → repository. Any error, from any layer, ends in one `errorHandler`.
 
 ```mermaid
-%%{init: {"theme":"base","themeVariables":{"fontSize":"14px","lineColor":"#64748B","clusterBkg":"#F8FAFC","clusterBorder":"#CBD5E1"},"flowchart":{"curve":"stepAfter","nodeSpacing":30,"rankSpacing":50,"padding":12}}}%%
+%%{init: {"theme":"base","themeVariables":{"fontSize":"14px","lineColor":"#94A3B8","primaryColor":"#1E293B","primaryTextColor":"#E2E8F0","primaryBorderColor":"#64748B","clusterBkg":"#0F172A","clusterBorder":"#334155","titleColor":"#E2E8F0","edgeLabelBackground":"#1E293B","textColor":"#E2E8F0"},"flowchart":{"curve":"stepAfter","nodeSpacing":30,"rankSpacing":50,"padding":12}}}%%
 flowchart TD
-  classDef api fill:#EEF2FF,stroke:#4F46E5,color:#1E1B4B
-  classDef data fill:#DCFCE7,stroke:#16A34A,color:#14532D
-  classDef err fill:#FEE2E2,stroke:#DC2626,color:#7F1D1D
+  classDef api fill:#1E1B4B,stroke:#818CF8,color:#EEF2FF
+  classDef data fill:#052E16,stroke:#4ADE80,color:#DCFCE7
+  classDef err fill:#3B0A0A,stroke:#F87171,color:#FEE2E2
 
   subgraph PIPE["Global middleware · app.js"]
     direction LR
@@ -104,11 +104,11 @@ flowchart TD
 Pure calculation, no database. Invalid input is rejected with field-level details before it reaches the maths.
 
 ```mermaid
-%%{init: {"theme":"base","themeVariables":{"fontSize":"14px","lineColor":"#64748B"},"flowchart":{"curve":"stepBefore","nodeSpacing":30,"rankSpacing":44,"padding":12}}}%%
+%%{init: {"theme":"base","themeVariables":{"fontSize":"14px","lineColor":"#94A3B8","primaryColor":"#1E293B","primaryTextColor":"#E2E8F0","primaryBorderColor":"#64748B","clusterBkg":"#0F172A","clusterBorder":"#334155","titleColor":"#E2E8F0","edgeLabelBackground":"#1E293B","textColor":"#E2E8F0"},"flowchart":{"curve":"stepBefore","nodeSpacing":30,"rankSpacing":44,"padding":12}}}%%
 flowchart LR
-  classDef client fill:#E0F2FE,stroke:#0284C7,color:#0C4A6E
-  classDef api fill:#EEF2FF,stroke:#4F46E5,color:#1E1B4B
-  classDef err fill:#FEE2E2,stroke:#DC2626,color:#7F1D1D
+  classDef client fill:#0B2537,stroke:#38BDF8,color:#E0F2FE
+  classDef api fill:#1E1B4B,stroke:#818CF8,color:#EEF2FF
+  classDef err fill:#3B0A0A,stroke:#F87171,color:#FEE2E2
 
   F["EMI form<br/>principal · rate · months"]:::client
   V{"validate<br/>emiSchema"}:::api
@@ -126,13 +126,13 @@ flowchart LR
 Bad files are rejected; bad rows are flagged with a line number and reason. Valid rows are categorised (AI or rules) and saved in a single transaction.
 
 ```mermaid
-%%{init: {"theme":"base","themeVariables":{"fontSize":"14px","lineColor":"#64748B"},"flowchart":{"curve":"stepAfter","nodeSpacing":30,"rankSpacing":40,"padding":12}}}%%
+%%{init: {"theme":"base","themeVariables":{"fontSize":"14px","lineColor":"#94A3B8","primaryColor":"#1E293B","primaryTextColor":"#E2E8F0","primaryBorderColor":"#64748B","clusterBkg":"#0F172A","clusterBorder":"#334155","titleColor":"#E2E8F0","edgeLabelBackground":"#1E293B","textColor":"#E2E8F0"},"flowchart":{"curve":"stepAfter","nodeSpacing":30,"rankSpacing":40,"padding":12}}}%%
 flowchart TD
-  classDef client fill:#E0F2FE,stroke:#0284C7,color:#0C4A6E
-  classDef api fill:#EEF2FF,stroke:#4F46E5,color:#1E1B4B
-  classDef data fill:#DCFCE7,stroke:#16A34A,color:#14532D
-  classDef ext fill:#FEF3C7,stroke:#D97706,color:#78350F
-  classDef err fill:#FEE2E2,stroke:#DC2626,color:#7F1D1D
+  classDef client fill:#0B2537,stroke:#38BDF8,color:#E0F2FE
+  classDef api fill:#1E1B4B,stroke:#818CF8,color:#EEF2FF
+  classDef data fill:#052E16,stroke:#4ADE80,color:#DCFCE7
+  classDef ext fill:#3A2304,stroke:#FBBF24,color:#FEF3C7
+  classDef err fill:#3B0A0A,stroke:#F87171,color:#FEE2E2
 
   U["statement.csv"]:::client
   M["multer<br/>memory · ≤ 1 MB · .csv"]:::api
@@ -168,11 +168,11 @@ flowchart TD
 Query strings are validated and coerced, then served by paginated SQL and a `GROUP BY` over debits.
 
 ```mermaid
-%%{init: {"theme":"base","themeVariables":{"fontSize":"14px","lineColor":"#64748B","clusterBkg":"#F8FAFC","clusterBorder":"#CBD5E1"},"flowchart":{"curve":"stepBefore","nodeSpacing":30,"rankSpacing":44,"padding":12}}}%%
+%%{init: {"theme":"base","themeVariables":{"fontSize":"14px","lineColor":"#94A3B8","primaryColor":"#1E293B","primaryTextColor":"#E2E8F0","primaryBorderColor":"#64748B","clusterBkg":"#0F172A","clusterBorder":"#334155","titleColor":"#E2E8F0","edgeLabelBackground":"#1E293B","textColor":"#E2E8F0"},"flowchart":{"curve":"stepBefore","nodeSpacing":30,"rankSpacing":44,"padding":12}}}%%
 flowchart LR
-  classDef client fill:#E0F2FE,stroke:#0284C7,color:#0C4A6E
-  classDef api fill:#EEF2FF,stroke:#4F46E5,color:#1E1B4B
-  classDef data fill:#DCFCE7,stroke:#16A34A,color:#14532D
+  classDef client fill:#0B2537,stroke:#38BDF8,color:#E0F2FE
+  classDef api fill:#1E1B4B,stroke:#818CF8,color:#EEF2FF
+  classDef data fill:#052E16,stroke:#4ADE80,color:#DCFCE7
 
   UI["Month filter<br/>page buttons"]:::client
   subgraph LIST["Transactions list"]
