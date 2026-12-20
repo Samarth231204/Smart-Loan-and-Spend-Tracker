@@ -11,3 +11,5 @@ export const listQuerySchema = z.strictObject({
 export const summaryQuerySchema = z.strictObject({
   month: month.optional(),
 });
+
+//Query values schema validation

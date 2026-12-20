@@ -25,3 +25,5 @@ export function errorHandler(err, req, res, next) {
   console.error(err);
   return res.status(500).json({ error: { message: 'Internal server error' } });
 }
+
+// Central error handler. Express recognises it by its 4 arguments. Every error in the app ends up here

@@ -24,3 +24,5 @@ export function getMonthlySummary(month) {
   }
   return [...months.values()].map(({ month: m, totalPaise, categories }) => ({ month: m, total: totalPaise / 100, categories }));
 }
+
+//categorisation, and maager between parse and insert, shapes the result to month, page, and monthly summary

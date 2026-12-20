@@ -3,7 +3,7 @@ import { AppError } from '../utils/AppError.js';
 
 const REQUIRED_COLUMNS = ['date', 'description', 'amount'];
 
-// Slash dates are read as DD/MM/YYYY (Indian bank convention), so 03/04/2026 is 3 April.
+
 function toIsoDate(value) {
   const match = value.match(/^(\d{4})-(\d{2})-(\d{2})$/) ?? value.match(/^(\d{2})[/-](\d{2})[/-](\d{4})$/);
   if (!match) return null;
@@ -12,8 +12,7 @@ function toIsoDate(value) {
   return date.getUTCMonth() + 1 === Number(m) && date.getUTCDate() === Number(d) ? `${y}-${m}-${d}` : null;
 }
 
-// Strict money format: digits with up to 2 decimals, optional sign; "(500)" is accounting style for -500.
-// Commas, ₹ and spaces are allowed as decoration. Rejects "1e3", "0x10", "10.005".
+
 function toPaise(raw) {
   const text = String(raw ?? '').replace(/[,₹\s]/g, '');
   const accounting = text.match(/^\((\d+(?:\.\d+)?)\)$/);
@@ -62,7 +61,7 @@ export function parseTransactionsCsv(text) {
   const seen = new Set();
 
   records.forEach(({ record, info }) => {
-    const line = info.lines; // real file line, so blank lines in between don't shift it
+    const line = info.lines; 
     const { row, reason } = validateRow(record);
     if (reason) return invalid.push({ line, reason });
 
@@ -74,3 +73,5 @@ export function parseTransactionsCsv(text) {
 
   return { valid, invalid };
 }
+
+//turns raw data to javascript objects

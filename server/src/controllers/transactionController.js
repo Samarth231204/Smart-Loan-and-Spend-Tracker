@@ -14,3 +14,5 @@ export function getTransactions(req, res) {
 export function getSummary(req, res) {
   res.json(getMonthlySummary(req.validated.month));
 }
+
+//turn the bytes to text and calls the service csv parser

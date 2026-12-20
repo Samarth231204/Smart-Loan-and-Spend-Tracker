@@ -9,3 +9,5 @@ export const uploadCsv = multer({
     cb(new AppError('Only .csv files are allowed', 400));
   },
 }).single('file');
+
+//multer middleware for file uploads

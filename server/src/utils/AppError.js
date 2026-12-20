@@ -6,3 +6,5 @@ export class AppError extends Error {
       this.details = details;
     }
   }
+
+//class for expected errors that our codebase detects
