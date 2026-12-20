@@ -8,7 +8,7 @@ db.exec(`
   CREATE TABLE IF NOT EXISTS transactions (
     id           INTEGER PRIMARY KEY AUTOINCREMENT,
     date         TEXT    NOT NULL,
-    description  TEXT    NOT NULL,
+    description  TEXT    NOT NULL COLLATE NOCASE,
     amount_paise INTEGER NOT NULL,
     category     TEXT    NOT NULL DEFAULT 'Other',
     created_at   TEXT    NOT NULL DEFAULT (datetime('now')),

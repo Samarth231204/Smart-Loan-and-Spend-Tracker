@@ -138,13 +138,13 @@ Response:
 }
 ```
 ### `POST /api/transactions/upload`
-Multipart form, field `file`, `.csv`, max 1 MB. Required columns: `date, description, amount` (header case/spacing ignored).
+Multipart form, field `file`, `.csv`, max 1 MB. Required columns: `date, description, amount` (header case/spacing ignored). A file with no transaction rows → `400`.
 
 | Column | Accepted |
 |---|---|
-| `date` | `YYYY-MM-DD`, `DD/MM/YYYY`, `DD-MM-YYYY` (must be a real date) |
-| `description` | non-empty, ≤ 200 chars |
-| `amount` | number; **negative = spend, positive = income**; commas/₹ allowed; not zero |
+| `date` | `YYYY-MM-DD`, `DD/MM/YYYY`, `DD-MM-YYYY` (must be a real date; slash dates are read as **DD/MM**, the Indian convention) |
+| `description` | non-empty, ≤ 200 chars; repeated spaces collapsed |
+| `amount` | **negative = spend, positive = income**; up to 2 decimals; commas/₹/spaces allowed; `(500)` = −500; not zero; `1e3`/hex rejected |
 
 Response `201`:
 ```json
@@ -188,8 +188,8 @@ cd server && npm test
 | `tests/errorHandler.test.js` | Unit | AppError status passthrough, Zod → field-level 400, unknown errors hidden behind 500 |
 | `tests/emiService.test.js` | Unit | Known EMI value, 0% interest, 1-month tenure, 6 invalid inputs, schedule ends at 0, principal sums exactly to loan (240-month loan), rounding absorbed by last instalment, interest/principal trend, totals |
 | `tests/emiRoutes.test.js` | Integration | Valid request → full plan, 0% via API, missing/string/out-of-range/fractional fields → 400 with field name, unknown fields and empty body rejected |
-| `tests/csvParser.test.js` | Unit | ISO + DD/MM dates, paise conversion, header/BOM tolerance, 6 invalid-row cases with line numbers, partial success, in-file duplicates, missing columns, malformed CSV, empty file |
-| `tests/transactionRoutes.test.js` | Integration | Upload → import + list, re-upload is idempotent, non-CSV / no file → 400, >1 MB → 413, 1,000-row import in one request |
+| `tests/csvParser.test.js` | Unit | ISO + DD/MM dates, paise conversion, header/BOM tolerance, invalid-row cases with real line numbers (even after blank lines), strict amounts (accounting negatives, ₹, >2 decimals, `1e3`/hex), case-insensitive in-file duplicates, missing columns, malformed CSV, empty / header-only file |
+| `tests/transactionRoutes.test.js` | Integration | Upload → import + list, re-upload is idempotent (also across case differences), header-only / non-CSV / no file → 400, >1 MB → 413, 1,000-row import in one request |
 | `tests/redact.test.js` | Unit | Masks UPI IDs, emails, phone, card, account and PAN numbers; leaves merchant names and short numbers intact |
 | `tests/categoriser.test.js` | Unit (mocked `fetch`) | AI off or no key → no API call; unique descriptions sent once; personal data absent from request body; fenced/any-case JSON accepted; invalid category → rules; network/HTTP/no-JSON failures → rules; batching of 50 |
 | `tests/transactionQueries.test.js` | Integration | Default + custom pagination, empty page past the end, month filter, 6 invalid query values → 400 with field, unknown params rejected; summary totals exact to the paisa, income excluded, month filter, empty month |
@@ -221,7 +221,7 @@ cd server && npm test
 - **SQLite via `node:sqlite`:** serverless single-file DB, zero setup, handles far more than our volume. Tests use `:memory:` for isolation.
 - **Prepared statements everywhere:** user input is never concatenated into SQL (prevents SQL injection).
 - **Atomic, fast imports:** all rows are inserted in one transaction (`BEGIN`/`COMMIT`/`ROLLBACK`) — never a half-imported file, and one disk write instead of one per row.
-- **Duplicates enforced by the DB:** `UNIQUE(date, description, amount_paise)` + `INSERT OR IGNORE` makes re-uploading safe. Trade-off: two genuinely identical transactions on the same day are stored once.
+- **Duplicates enforced by the DB:** `UNIQUE(date, description, amount_paise)` (description compared case-insensitively) + `INSERT OR IGNORE` makes re-uploading safe. Trade-off: two genuinely identical transactions on the same day are stored once.
 - **Uploads held in memory, capped at 1 MB:** no temp files on disk; size limit prevents memory exhaustion (~25k rows of headroom).
 - **Repository pattern:** all SQL lives in `db/transactionRepository.js`.
 - **Reproducible sample data:** seeded generator, so demo numbers are identical on every run.

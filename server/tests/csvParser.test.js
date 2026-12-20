@@ -52,7 +52,46 @@ describe('parseTransactionsCsv', () => {
     expect(() => parseTransactionsCsv(csv('2026-01-05,"unclosed quote,-100'))).toThrow(/Could not read CSV/);
   });
 
-  it('returns no rows for a header-only file', () => {
-    expect(parseTransactionsCsv('date,description,amount\n')).toEqual({ valid: [], invalid: [] });
+  it.each([
+    ['a header-only file', 'date,description,amount\n', /no transaction rows/],
+    ['an empty file', '', /must have columns/],
+  ])('rejects %s', (_label, text, message) => {
+    expect(() => parseTransactionsCsv(text)).toThrow(message);
+  });
+
+  it('reports real file line numbers even after blank lines', () => {
+    const { invalid } = parseTransactionsCsv(csv('2026-01-05,Rent,-15000', '', '', 'bad,row,x'));
+    expect(invalid[0].line).toBe(5);
+  });
+
+  it.each([
+    ['accounting-style negatives', '"(1,250.50)"', -125050],
+    ['a rupee sign and spaces', '"₹ 1,250"', 125000],
+    ['an explicit plus sign', '+500', 50000],
+    ['one decimal place', '-99.5', -9950],
+  ])('accepts %s', (_label, amount, paise) => {
+    const { valid } = parseTransactionsCsv(csv(`2026-01-05,Test,${amount}`));
+    expect(valid[0].amountPaise).toBe(paise);
+  });
+
+  it.each([
+    ['scientific notation', '1e3', /not a number/],
+    ['hex', '0x10', /not a number/],
+    ['more than 2 decimals', '10.005', /more than 2 decimal places/],
+    ['a lone minus sign', '-', /not a number/],
+    ['zero with decimals', '0.00', /cannot be zero/],
+  ])('flags %s as an invalid amount', (_label, amount, reason) => {
+    const { invalid } = parseTransactionsCsv(csv(`2026-01-05,Test,${amount}`));
+    expect(invalid[0].reason).toMatch(reason);
+  });
+
+  it('reads slash dates as DD/MM/YYYY (Indian convention)', () => {
+    expect(parseTransactionsCsv(csv('03/04/2026,Rent,-100')).valid[0].date).toBe('2026-04-03');
+  });
+
+  it('collapses repeated spaces and treats case-only differences as duplicates', () => {
+    const { valid, invalid } = parseTransactionsCsv(csv('2026-01-05,Swiggy   Order,-100', '2026-01-05,swiggy order,-100'));
+    expect(valid).toEqual([{ date: '2026-01-05', description: 'Swiggy Order', amountPaise: -10000 }]);
+    expect(invalid[0]).toEqual({ line: 3, reason: 'Duplicate of an earlier row in this file' });
   });
 });

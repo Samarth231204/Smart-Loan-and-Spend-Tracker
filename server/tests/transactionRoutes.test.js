@@ -31,6 +31,18 @@ describe('Transactions API', () => {
     expect((await request(app).get('/api/transactions')).body.pagination.total).toBe(2);
   });
 
+  it('treats descriptions that differ only in case as the same transaction across uploads', async () => {
+    await upload('date,description,amount\n2026-01-05,Swiggy Order,-100\n');
+    const res = await upload('date,description,amount\n2026-01-05,SWIGGY ORDER,-100\n');
+    expect(res.body).toMatchObject({ imported: 0, duplicates: 1 });
+  });
+
+  it('rejects a CSV with no transaction rows', async () => {
+    const res = await upload('date,description,amount\n');
+    expect(res.status).toBe(400);
+    expect(res.body.error.message).toMatch(/no transaction rows/);
+  });
+
   it('rejects a non-CSV file', async () => {
     const res = await upload('hello', 'notes.txt');
     expect(res.status).toBe(400);
