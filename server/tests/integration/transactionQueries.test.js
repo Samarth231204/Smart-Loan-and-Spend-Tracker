@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import request from 'supertest';
-import { app } from '../src/app.js';
-import { db } from '../src/db/index.js';
+import { app } from '../../src/app.js';
+import { db } from '../../src/db/index.js';
 
 const CSV = `date,description,amount
 2026-01-05,Swiggy order,-450.50

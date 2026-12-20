@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { categoriseByRules } from '../src/services/ruleCategoriser.js';
+import { categoriseByRules } from '../../src/services/ruleCategoriser.js';
 
 describe('categoriseByRules', () => {
   it.each([

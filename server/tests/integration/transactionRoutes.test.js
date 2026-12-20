@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import request from 'supertest';
-import { app } from '../src/app.js';
-import { db } from '../src/db/index.js';
+import { app } from '../../src/app.js';
+import { db } from '../../src/db/index.js';
 
 const CSV = 'date,description,amount\n2026-01-05,Swiggy order,-450.50\n2026-01-06,Rent,-15000\nbad-date,Oops,-1\n';
 const upload = (content, filename = 'statement.csv') =>

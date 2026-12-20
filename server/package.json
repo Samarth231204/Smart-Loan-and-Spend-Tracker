@@ -11,6 +11,8 @@
     "start": "node --env-file-if-exists=.env src/server.js",
     "test": "vitest run",
     "test:watch": "vitest",
+    "test:unit": "vitest run tests/unit",
+    "test:integration": "vitest run tests/integration",
     "sample": "node scripts/generateSampleCsv.js"
   },
   "keywords": [],

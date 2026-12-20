@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { parseTransactionsCsv } from '../src/services/csvParser.js';
+import { parseTransactionsCsv } from '../../src/services/csvParser.js';
 
 const csv = (...rows) => ['date,description,amount', ...rows].join('\n');
 

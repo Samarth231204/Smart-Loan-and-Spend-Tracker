@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { redact } from '../src/services/redact.js';
+import { redact } from '../../src/services/redact.js';
 
 describe('redact', () => {
   it.each([

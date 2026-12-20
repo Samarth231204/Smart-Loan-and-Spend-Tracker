@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from 'vitest';
 import { z } from 'zod';
-import { errorHandler } from '../src/middleware/errorHandler.js';
-import { AppError } from '../src/utils/AppError.js';
+import { errorHandler } from '../../src/middleware/errorHandler.js';
+import { AppError } from '../../src/utils/AppError.js';
 
 function mockRes() {
   const res = {};

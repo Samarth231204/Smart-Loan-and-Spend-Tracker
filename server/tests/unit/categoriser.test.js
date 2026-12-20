@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { categoriseTransactions } from '../src/services/categoriser.js';
+import { categoriseTransactions } from '../../src/services/categoriser.js';
 
 const rows = [
   { date: '2026-01-01', description: 'Swiggy order', amountPaise: -45000 },
