@@ -126,14 +126,14 @@ Request:
 ```
 | Field | Rule |
 |---|---|
-| `principal` | number, ₹1,000 – ₹10 crore |
-| `annualRate` | number, 0 – 50 (%) |
+| `principal` | number, ₹100 – ₹100 crore |
+| `annualRate` | number, 0 – 200 (%) |
 | `months` | integer, 1 – 600 |
 
 Response:
 ```json
 {
-  "emi": 8791.59, "totalPayment": 105499.05, "totalInterest": 5499.05,
+  "emi": 8791.59, "totalPayment": 105499.06, "totalInterest": 5499.06,
   "schedule": [{ "month": 1, "emi": 8791.59, "principal": 7958.26, "interest": 833.33, "balance": 92041.74 }, "..."]
 }
 ```

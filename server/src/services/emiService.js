@@ -22,16 +22,20 @@ export function calculateEmi(principal, annualRate, months) {
 
 
 export function buildSchedule(principal, annualRate, months) {
-  const emi = toPaise(calculateEmi(principal, annualRate, months));
   const r = monthlyRate(annualRate);
+  const growth = (1 + r) ** months;
+  // Exact amortised balance after k months, rounded to paise. Stable form of the formula,
+  // so it never drifts, never balloons and never pays the loan off early.
+  const balanceAfter = (k) =>
+    toPaise(r === 0 ? (principal * (months - k)) / months : (principal * (growth - (1 + r) ** k)) / (growth - 1));
+
   let balance = toPaise(principal);
   const schedule = [];
-
   for (let month = 1; month <= months; month++) {
     const interest = Math.round(balance * r);
-    const principalPaid = month === months ? balance : Math.min(emi - interest, balance);
-    balance -= principalPaid;
-
+    const nextBalance = balanceAfter(month);
+    const principalPaid = balance - nextBalance;
+    balance = nextBalance;
     schedule.push({
       month,
       emi: toRupees(principalPaid + interest),

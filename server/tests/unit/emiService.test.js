@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { calculateEmi, buildSchedule, getLoanPlan } from '../src/services/emiService.js';
+import { calculateEmi, buildSchedule, getLoanPlan } from '../../src/services/emiService.js';
 
 describe('calculateEmi', () => {
   it('matches the known textbook value (₹1,00,000 @ 10% for 12 months)', () => {
@@ -8,6 +8,14 @@ describe('calculateEmi', () => {
 
   it('handles 0% interest as principal / months (no divide-by-zero)', () => {
     expect(calculateEmi(120000, 0, 12)).toBe(10000);
+  });
+
+  it('keeps paise precision for micro-loans (₹100 @ 5% for 36 months)', () => {
+    expect(calculateEmi(100, 5, 36)).toBe(3);
+  });
+
+  it('handles extremely high interest (₹10,000 @ 120% for 12 months)', () => {
+    expect(calculateEmi(10000, 120, 12)).toBe(1467.63);
   });
 
   it('handles a 1-month tenure as principal + one month of interest', () => {
@@ -44,9 +52,21 @@ describe('buildSchedule', () => {
     expect(totalPaise).toBe(500000000);
   });
 
-  it('last instalment absorbs rounding leftovers', () => {
+  it('spreads rounding so every instalment is within 1 paisa of the EMI', () => {
     const schedule = buildSchedule(100000, 0, 3);
-    expect(schedule.map((r) => r.emi)).toEqual([33333.33, 33333.33, 33333.34]);
+    expect(schedule.map((r) => r.emi).sort()).toEqual([33333.33, 33333.33, 33333.34]);
+  });
+
+  it.each([
+    ['high rate × long tenure (no balloon)', 1000, 50, 600],
+    ['EMI rounded up × many months (no ₹0 rows)', 100, 0, 600],
+    ['the largest allowed loan', 1_000_000_000, 200, 600],
+  ])('stays a level schedule for %s', (_label, principal, rate, months) => {
+    const emi = calculateEmi(principal, rate, months);
+    const schedule = buildSchedule(principal, rate, months);
+    expect(schedule).toHaveLength(months);
+    expect(schedule.at(-1).balance).toBe(0);
+    for (const row of schedule) expect(Math.abs(row.emi - emi)).toBeLessThanOrEqual(0.011);
   });
 
   it('interest decreases and principal increases every month', () => {
@@ -62,8 +82,8 @@ describe('getLoanPlan', () => {
   it('returns EMI, totals and the schedule together', () => {
     const plan = getLoanPlan(100000, 10, 12);
     expect(plan.emi).toBe(8791.59);
-    expect(plan.totalPayment).toBe(105499.05);
-    expect(plan.totalInterest).toBe(5499.05);
+    expect(plan.totalPayment).toBe(105499.06);
+    expect(plan.totalInterest).toBe(5499.06);
     expect(plan.schedule).toHaveLength(12);
   });
 });
