@@ -10,6 +10,189 @@ A full-stack app to calculate loan EMIs, import bank-statement CSVs, auto-catego
 - [x] React UI: EMI calculator with repayment schedule (field-level server validation errors)
 - [x] React UI: CSV upload with import report, paginated transactions table, month filter, monthly spend bars by category
 
+## Architecture & Flows
+
+Diagrams render on GitHub (Mermaid).
+
+### Whole application
+Every UI component calls one fetch layer (`api/client.js`); in development the Vite proxy forwards `/api` to Express.
+
+```mermaid
+%%{init: {"theme":"base","themeVariables":{"fontSize":"14px","lineColor":"#64748B","clusterBkg":"#F8FAFC","clusterBorder":"#CBD5E1"},"flowchart":{"curve":"stepAfter","nodeSpacing":30,"rankSpacing":50,"padding":12}}}%%
+flowchart LR
+  classDef client fill:#E0F2FE,stroke:#0284C7,color:#0C4A6E
+  classDef api fill:#EEF2FF,stroke:#4F46E5,color:#1E1B4B
+  classDef data fill:#DCFCE7,stroke:#16A34A,color:#14532D
+  classDef ext fill:#FEF3C7,stroke:#D97706,color:#78350F
+  classDef err fill:#FEE2E2,stroke:#DC2626,color:#7F1D1D
+
+  subgraph FE["Frontend · React 19"]
+    direction TB
+    C1[EmiCalculator]:::client
+    C2[UploadForm]:::client
+    C3[TransactionsTable]:::client
+    C4[MonthlySummary]:::client
+    CL["api/client.js<br/>single fetch layer"]:::client
+    C1 & C2 & C3 & C4 --> CL
+  end
+
+  PX["Vite proxy<br/>/api → :4000"]:::client
+
+  subgraph BE["Backend · Express 5"]
+    direction TB
+    MW["Middleware<br/>helmet · cors · json · rate limit"]:::api
+    RT["Routes + Zod validation"]:::api
+    CT[Controllers]:::api
+    SV["Services<br/>EMI · CSV parser · categoriser"]:::api
+    RP["Repository<br/>prepared SQL"]:::api
+    MW --> RT --> CT --> SV --> RP
+  end
+
+  DB[("SQLite")]:::data
+  AI["OpenRouter LLM<br/>opt-in · redacted"]:::ext
+  EH["errorHandler<br/>one JSON error shape"]:::err
+
+  FE --> PX --> BE
+  BE --> DB
+  BE -.->|categorise| AI
+  BE -.->|any error| EH
+```
+
+### Backend request pipeline
+Global middleware → feature routes → validation → controller → service → repository. Any error, from any layer, ends in one `errorHandler`.
+
+```mermaid
+%%{init: {"theme":"base","themeVariables":{"fontSize":"14px","lineColor":"#64748B","clusterBkg":"#F8FAFC","clusterBorder":"#CBD5E1"},"flowchart":{"curve":"stepAfter","nodeSpacing":30,"rankSpacing":50,"padding":12}}}%%
+flowchart TD
+  classDef api fill:#EEF2FF,stroke:#4F46E5,color:#1E1B4B
+  classDef data fill:#DCFCE7,stroke:#16A34A,color:#14532D
+  classDef err fill:#FEE2E2,stroke:#DC2626,color:#7F1D1D
+
+  subgraph PIPE["Global middleware · app.js"]
+    direction LR
+    H[helmet]:::api --> CO[cors]:::api --> J["express.json"]:::api --> RL["rate limit"]:::api
+  end
+
+  subgraph EMI["POST /api/emi"]
+    direction TB
+    E1["validate(emiSchema)"]:::api --> E2[emiController]:::api --> E3[emiService]:::api
+  end
+
+  subgraph TXN["/api/transactions"]
+    direction TB
+    T0["POST /upload · multer<br/>GET / · listQuerySchema<br/>GET /summary · summaryQuerySchema"]:::api
+    T1[transactionController]:::api
+    T2[transactionService]:::api
+    T3[transactionRepository]:::api
+    T0 --> T1 --> T2 --> T3
+  end
+
+  NF["notFound · 404"]:::err
+  DB[(SQLite)]:::data
+  EH["errorHandler<br/>400 · 404 · 413 · 500 JSON"]:::err
+
+  PIPE --> EMI
+  PIPE --> TXN
+  PIPE -->|no route| NF
+  TXN --> DB
+  EMI -.->|error| EH
+  TXN -.->|error| EH
+  NF --> EH
+```
+
+### EMI calculator
+Pure calculation, no database. Invalid input is rejected with field-level details before it reaches the maths.
+
+```mermaid
+%%{init: {"theme":"base","themeVariables":{"fontSize":"14px","lineColor":"#64748B"},"flowchart":{"curve":"stepBefore","nodeSpacing":30,"rankSpacing":44,"padding":12}}}%%
+flowchart LR
+  classDef client fill:#E0F2FE,stroke:#0284C7,color:#0C4A6E
+  classDef api fill:#EEF2FF,stroke:#4F46E5,color:#1E1B4B
+  classDef err fill:#FEE2E2,stroke:#DC2626,color:#7F1D1D
+
+  F["EMI form<br/>principal · rate · months"]:::client
+  V{"validate<br/>emiSchema"}:::api
+  C[emiController]:::api
+  S["emiService<br/>E = P·r·(1+r)ⁿ / ((1+r)ⁿ − 1)<br/>0% → P / n · integer paise"]:::api
+  R["Stats + schedule table"]:::client
+  X["400 + field details"]:::err
+
+  F -->|POST /api/emi| V
+  V -->|valid| C --> S --> R
+  V -->|invalid| X
+```
+
+### Bank statement upload
+Bad files are rejected; bad rows are flagged with a line number and reason. Valid rows are categorised (AI or rules) and saved in a single transaction.
+
+```mermaid
+%%{init: {"theme":"base","themeVariables":{"fontSize":"14px","lineColor":"#64748B"},"flowchart":{"curve":"stepAfter","nodeSpacing":30,"rankSpacing":40,"padding":12}}}%%
+flowchart TD
+  classDef client fill:#E0F2FE,stroke:#0284C7,color:#0C4A6E
+  classDef api fill:#EEF2FF,stroke:#4F46E5,color:#1E1B4B
+  classDef data fill:#DCFCE7,stroke:#16A34A,color:#14532D
+  classDef ext fill:#FEF3C7,stroke:#D97706,color:#78350F
+  classDef err fill:#FEE2E2,stroke:#DC2626,color:#7F1D1D
+
+  U["statement.csv"]:::client
+  M["multer<br/>memory · ≤ 1 MB · .csv"]:::api
+  CT["Controller<br/>bytes → text"]:::api
+  P["csvParser<br/>dates · amounts → paise"]:::api
+  BAD["400 / 413"]:::err
+  INV["Invalid rows<br/>line + reason"]:::err
+  AIQ{"AI enabled?"}:::api
+  RD["redact PII"]:::ext
+  LLM["LLM<br/>batches of 50"]:::ext
+  OK{"Allowed<br/>category?"}:::api
+  RU["Rule categoriser"]:::api
+  TX["One transaction<br/>INSERT OR IGNORE"]:::api
+  DB[(SQLite)]:::data
+  REP["201 import report"]:::client
+
+  U --> M --> CT --> P
+  P -->|bad file| BAD
+  P -->|bad row| INV
+  P -->|valid rows| AIQ
+  AIQ -->|yes| RD --> LLM --> OK
+  AIQ -->|no| RU
+  OK -->|no| RU
+  OK -->|yes| TX
+  RU --> TX
+  TX --> REP
+  INV --> REP
+  REP ~~~ DB
+  TX --> DB
+```
+
+### Transactions list + monthly summary
+Query strings are validated and coerced, then served by paginated SQL and a `GROUP BY` over debits.
+
+```mermaid
+%%{init: {"theme":"base","themeVariables":{"fontSize":"14px","lineColor":"#64748B","clusterBkg":"#F8FAFC","clusterBorder":"#CBD5E1"},"flowchart":{"curve":"stepBefore","nodeSpacing":30,"rankSpacing":44,"padding":12}}}%%
+flowchart LR
+  classDef client fill:#E0F2FE,stroke:#0284C7,color:#0C4A6E
+  classDef api fill:#EEF2FF,stroke:#4F46E5,color:#1E1B4B
+  classDef data fill:#DCFCE7,stroke:#16A34A,color:#14532D
+
+  UI["Month filter<br/>page buttons"]:::client
+  subgraph LIST["Transactions list"]
+    direction LR
+    L1["GET /api/transactions<br/>page 1 · limit 20 (≤ 100)"]:::api --> L2["listTransactions<br/>offset = (page − 1) × limit"]:::api --> L3["LIMIT · OFFSET<br/>ORDER BY date, id"]:::api
+  end
+  subgraph SUMM["Monthly summary"]
+    direction LR
+    S1["GET /summary<br/>month = YYYY-MM"]:::api --> S2["getMonthlySummary<br/>group by month"]:::api --> S3["GROUP BY month, category<br/>debits only"]:::api
+  end
+  DB[(SQLite)]:::data
+  OUT["Table + spend bars"]:::client
+
+  UI --> LIST
+  UI --> SUMM
+  LIST --> DB
+  SUMM --> DB
+  DB --> OUT
+```
+
 ## EMI Formula
 Reducing-balance method:
 
