@@ -18,6 +18,14 @@ describe('calculateEmi', () => {
     expect(calculateEmi(10000, 120, 12)).toBe(1467.63);
   });
 
+  it('handles a tiny rate without precision loss (0.01% is just above P / n)', () => {
+    expect(calculateEmi(120000, 0.01, 12)).toBe(10000.54);
+  });
+
+  it('handles the smallest allowed loan (₹100 @ 0% for 1 month)', () => {
+    expect(calculateEmi(100, 0, 1)).toBe(100);
+  });
+
   it('handles a 1-month tenure as principal + one month of interest', () => {
     expect(calculateEmi(10000, 12, 1)).toBe(10100);
   });
@@ -85,5 +93,17 @@ describe('getLoanPlan', () => {
     expect(plan.totalPayment).toBe(105499.06);
     expect(plan.totalInterest).toBe(5499.06);
     expect(plan.schedule).toHaveLength(12);
+  });
+
+  it.each([
+    [100, 5, 36],
+    [10000, 120, 12],
+    [1000, 50, 600],
+    [5000000, 8.5, 240],
+  ])('keeps totals consistent for ₹%s at a rate of %s over %s months', (principal, rate, months) => {
+    const plan = getLoanPlan(principal, rate, months);
+    const paidPaise = plan.schedule.reduce((sum, row) => sum + Math.round(row.emi * 100), 0);
+    expect(Math.round(plan.totalPayment * 100)).toBe(paidPaise);
+    expect(Math.round((plan.totalPayment - plan.totalInterest) * 100)).toBe(principal * 100);
   });
 });
